@@ -4,6 +4,7 @@ import { validateCuadernilloJson } from '../data/catalog';
 import type { Cuadernillo } from '../types/exam';
 
 interface SchemaArchitectureViewProps {
+  embedded?: boolean;
   customCuadernillos: Cuadernillo[];
   onImportCuadernillo: (cuadernillo: Cuadernillo) => void;
   onDeleteCustomCuadernillo: (id: string) => void;
@@ -40,6 +41,7 @@ const EXAMPLE_JSON = `{
 }`;
 
 export function SchemaArchitectureView({
+  embedded = false,
   customCuadernillos,
   onImportCuadernillo,
   onDeleteCustomCuadernillo,
@@ -109,15 +111,23 @@ export function SchemaArchitectureView({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
-      <div className="border-b border-slate-200 pb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          Arquitectura modular y esquema JSON escalable
-        </h1>
-        <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
-          Cada examen se almacena como un archivo JSON desacoplado con metadatos de año, especialidad, bloque y arreglo de reactivos. Puedes agregar nuevos cuadernillos sin modificar la lógica del motor evaluador.
-        </p>
-      </div>
+    <div
+      className={
+        embedded
+          ? 'space-y-8'
+          : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10'
+      }
+    >
+      {!embedded && (
+        <div className="border-b border-slate-200 pb-6">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            Arquitectura modular y esquema JSON escalable
+          </h1>
+          <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+            Cada examen se almacena como un archivo JSON desacoplado con metadatos de año, especialidad, bloque y arreglo de reactivos. Puedes agregar nuevos cuadernillos sin modificar la lógica del motor evaluador.
+          </p>
+        </div>
+      )}
 
       {/* Architecture Layers */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">

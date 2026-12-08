@@ -5,9 +5,9 @@ import { CatalogView } from './components/CatalogView';
 import { ExamResultsView } from './components/ExamResultsView';
 import { ExamSimulator } from './components/ExamSimulator';
 import { HistoryView } from './components/HistoryView';
-import { SchemaArchitectureView } from './components/SchemaArchitectureView';
 import { StartModeModal } from './components/StartModeModal';
 import { StudentManagementModal } from './components/StudentManagementModal';
+import { TeacherSettingsView } from './components/TeacherSettingsView';
 import { TopNav, type AppSection } from './components/TopNav';
 import { BUILTIN_CUADERNILLOS } from './data/catalog';
 import { auth, googleProvider } from './firebase';
@@ -292,7 +292,7 @@ export default function App() {
 
   const activeNavSection: AppSection =
     screen.type === 'section'
-      ? screen.section === 'schema' && !isAdmin
+      ? screen.section === 'settings' && !(isAdmin && studentToken)
         ? 'catalog'
         : screen.section
       : 'catalog';
@@ -302,7 +302,8 @@ export default function App() {
       <TopNav
         activeSection={activeNavSection}
         onNavigate={(section) => {
-          const safeSection = section === 'schema' && !isAdmin ? 'catalog' : section;
+          const safeSection =
+            section === 'settings' && !(isAdmin && studentToken) ? 'catalog' : section;
           setScreen({ type: 'section', section: safeSection });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
@@ -360,8 +361,9 @@ export default function App() {
             onDeleteAttempt={handleDeleteAttempt}
             onGoCatalog={() => setScreen({ type: 'section', section: 'catalog' })}
           />
-        ) : screen.section === 'schema' && isAdmin ? (
-          <SchemaArchitectureView
+        ) : screen.section === 'settings' && isAdmin && studentToken ? (
+          <TeacherSettingsView
+            token={studentToken}
             customCuadernillos={customCuadernillos}
             onImportCuadernillo={handleImportCuadernillo}
             onDeleteCustomCuadernillo={handleDeleteCustomCuadernillo}

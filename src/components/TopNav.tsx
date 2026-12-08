@@ -1,9 +1,9 @@
 import type { User } from 'firebase/auth';
-import { LogOut } from 'lucide-react';
+import { LogOut, Settings } from 'lucide-react';
 import type { StudentSessionUser } from '../services/studentAuthClient';
 import { BrandMark } from './BrandMark';
 
-export type AppSection = 'catalog' | 'history' | 'schema';
+export type AppSection = 'catalog' | 'history' | 'settings';
 
 interface TopNavProps {
   activeSection: AppSection;
@@ -26,16 +26,10 @@ export function TopNav({
 }: TopNavProps) {
   const isAdmin = studentUser?.role === 'admin';
 
-  const navItems: { id: AppSection; label: string }[] = isAdmin
-    ? [
-        { id: 'catalog', label: 'Catálogo' },
-        { id: 'history', label: 'Mi Historial' },
-        { id: 'schema', label: 'Esquema JSON' },
-      ]
-    : [
-        { id: 'catalog', label: 'Catálogo' },
-        { id: 'history', label: 'Mi Historial' },
-      ];
+  const baseItems: { id: AppSection; label: string }[] = [
+    { id: 'catalog', label: 'Catálogo' },
+    { id: 'history', label: 'Mi Historial' },
+  ];
 
   const displayName =
     studentUser?.displayName?.split(' ')[0] ||
@@ -56,7 +50,7 @@ export function TopNav({
 
         {/* Zone 2: Concise Single-Line Navigation Links */}
         <nav aria-label="Navegación principal" className="flex items-center gap-6 overflow-x-auto">
-          {navItems.map((item) => {
+          {baseItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
@@ -73,13 +67,27 @@ export function TopNav({
               </button>
             );
           })}
-          {studentUser?.role === 'admin' && onOpenStudentsModal && (
+          {isAdmin && onOpenStudentsModal && (
             <button
               type="button"
               onClick={onOpenStudentsModal}
               className="text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors focus-visible:outline-2 focus-visible:outline-blue-600"
             >
               Alumnos
+            </button>
+          )}
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => onNavigate('settings')}
+              className={`inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                activeSection === 'settings'
+                  ? 'text-slate-900 border-blue-700'
+                  : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
+              }`}
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>Ajustes</span>
             </button>
           )}
         </nav>
