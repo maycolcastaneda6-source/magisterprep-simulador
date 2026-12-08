@@ -2,18 +2,22 @@ import type { Cuadernillo, OptionKey, Question } from '../types/exam';
 
 import cuadernillo2024Comun from './cuadernillos/2024_bloque_comun.json';
 import cuadernillo2024Primaria from './cuadernillos/2024_educacion_primaria.json';
-import cuadernillo2023Ept from './cuadernillos/2023_innovacion_ept.json';
+import cuadernillo2023Innovacion from './cuadernillos/2023_innovacion_pedagogica.json';
+import cuadernillo2023Ept from './cuadernillos/2023_ept.json';
 import cuadernillo2022Comun from './cuadernillos/2022_bloque_comun.json';
 import cuadernillo2021Primaria from './cuadernillos/2021_educacion_primaria.json';
-import cuadernillo2019Ept from './cuadernillos/2019_innovacion_ept.json';
+import cuadernillo2019Innovacion from './cuadernillos/2019_innovacion_pedagogica.json';
+import cuadernillo2019Ept from './cuadernillos/2019_ept.json';
 import cuadernillo2018Comun from './cuadernillos/2018_bloque_comun.json';
 
 export const BUILTIN_CUADERNILLOS: Cuadernillo[] = [
   cuadernillo2024Comun as Cuadernillo,
   cuadernillo2024Primaria as Cuadernillo,
+  cuadernillo2023Innovacion as Cuadernillo,
   cuadernillo2023Ept as Cuadernillo,
   cuadernillo2022Comun as Cuadernillo,
   cuadernillo2021Primaria as Cuadernillo,
+  cuadernillo2019Innovacion as Cuadernillo,
   cuadernillo2019Ept as Cuadernillo,
   cuadernillo2018Comun as Cuadernillo,
 ];

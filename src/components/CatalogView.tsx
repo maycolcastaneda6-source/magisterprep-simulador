@@ -105,14 +105,14 @@ export function CatalogView({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[260px]">
+        <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px]">
           {!heroImageError ? (
             <img
-              src="/src/assets/images/hero_teacher_study_1796699825152.jpg"
-              alt="Escritorio de estudio docente con cuaderno de apuntes y libros pedagógicos"
+              src="/assets/aistudio/Gemini_Generated_Image_j4bx78j4bx78j4bx_c0a7f15b.jpeg"
+              alt="Docentes colaborando con laptop y cuadernos en sala de estudio"
               referrerPolicy="no-referrer"
               onError={() => setHeroImageError(true)}
-              className="w-full h-full lg:h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-100 to-slate-200">
@@ -121,7 +121,7 @@ export function CatalogView({
                 Banco de Cuadernillos Docentes
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Bloque Común · Primaria · Innovación / EPT
+                Bloque Común · Primaria · Innovación Pedagógica · EPT
               </p>
             </div>
           )}

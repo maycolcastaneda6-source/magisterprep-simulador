@@ -5,7 +5,8 @@ export type ExamMode = 'simulacro' | 'practica';
 export type ExamBlock =
   | 'Bloque Común'
   | 'Educación Primaria'
-  | 'Innovación Pedagógica / EPT';
+  | 'Innovación Pedagógica'
+  | 'Educación para el Trabajo (EPT)';
 
 export type ExamProcess = 'Nombramiento' | 'Contrato' | 'Nombramiento y Contrato';
 

@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2019-innovacion-pedagogica",
+  "titulo": "Nombramiento Docente 2019 · Innovación Pedagógica",
+  "descripcion": "Evaluación enfocada en el rol del Docente de Innovación Pedagógica (DAIP): aula invertida, acompañamiento entre pares, seguridad digital y depuración de algoritmos.",
+  "anio": 2019,
+  "proceso": "Nombramiento",
+  "especialidad": "Innovación Pedagógica",
+  "nivel": "Educación Básica",
+  "bloque": "Innovación Pedagógica",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "ip19-01",
+      "numero": 1,
+      "area": "Metodologías Activas y TIC",
+      "enunciado": "Un docente de secundaria graba explicaciones breves de 6 minutos sobre edición de audio para que sus estudiantes las revisen en casa antes de la sesión, reservando el tiempo presencial en el aula de innovación para producir podcasts en equipo con asesoría personalizada. ¿Qué enfoque está implementando?",
+      "opciones": {
+        "A": "Educación bancaria tradicional.",
+        "B": "Aula invertida (Flipped Classroom), que libera el tiempo presencial para la práctica activa y el acompañamiento docente.",
+        "C": "Evaluación sumativa automatizada.",
+        "D": "Instrucción programada conductista."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El aula invertida traslada la instrucción directa fuera del aula mediante recursos breves, aprovechando el encuentro presencial para el trabajo colaborativo, la creación y la retroalimentación oportuna."
+    },
+    {
+      "id": "ip19-02",
+      "numero": 2,
+      "area": "Acompañamiento Docente (DAIP)",
+      "enunciado": "El director solicita al Docente de Innovación Pedagógica (DAIP) que proponga un plan para fortalecer las competencias digitales de los profesores de la escuela. ¿Cuál es la estrategia más sostenible y efectiva?",
+      "opciones": {
+        "A": "Enviar por correo un manual técnico de 200 páginas sin seguimiento.",
+        "B": "Implementar talleres prácticos situados y acompañamiento entre pares integrados a las sesiones reales de clase de cada área.",
+        "C": "Instalar software avanzado sin capacitar al personal.",
+        "D": "Centralizar el uso de computadoras exclusivamente en el aula de cómputo para evitar fallas."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La formación docente situada, vinculada a las necesidades pedagógicas concretas de cada área y acompañada en el aula (modelo TPACK), genera apropiación real de las tecnologías."
+    },
+    {
+      "id": "ip19-03",
+      "numero": 3,
+      "area": "Pensamiento Computacional",
+      "enunciado": "Al programar un semáforo peatonal con placas microcontroladoras en el aula de innovación, un grupo nota que la luz verde se queda encendida permanentemente porque olvidaron colocar una instrucción de espera y cambio de estado dentro del bucle. ¿Qué proceso están ejecutando al revisar línea por línea su bloque de código para corregirlo?",
+      "opciones": {
+        "A": "Depuración (Debugging).",
+        "B": "Virtualización de servidores.",
+        "C": "Indexación semántica.",
+        "D": "Compresión sin pérdida."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "La depuración consiste en identificar, aislar y corregir errores lógicos o de sintaxis en un algoritmo, constituyendo una valiosa oportunidad de aprendizaje a partir del error."
+    },
+    {
+      "id": "ip19-04",
+      "numero": 4,
+      "area": "Seguridad y Bienestar Digital",
+      "enunciado": "Varios estudiantes comentan haber recibido enlaces sospechosos en mensajería pidiendo su contraseña escolar para ganar un premio. ¿Qué contenido de ciudadanía digital debe reforzar urgentemente el docente?",
+      "opciones": {
+        "A": "Técnicas de posicionamiento comercial en buscadores.",
+        "B": "Prevención de phishing, protección de credenciales personales y verificación de remitentes.",
+        "C": "Diseño de logotipos vectoriales.",
+        "D": "Creación de contraseñas idénticas para todas las plataformas."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Reconocer ataques de ingeniería social (phishing), nunca compartir contraseñas y activar verificación segura forman parte esencial del autocuidado y la seguridad en entornos digitales."
+    },
+    {
+      "id": "ip19-05",
+      "numero": 5,
+      "area": "Competencia Digital y Datos",
+      "enunciado": "En un proyecto de ciencias con sensores escolares, los estudiantes recopilan mediciones diarias de temperatura en una hoja de cálculo, pero escriben promedios manuales que quedan desactualizados al corregir un dato. ¿Qué principio de gestión digital deben incorporar?",
+      "opciones": {
+        "A": "Uso de referencias de celda dinámicas y funciones (PROMEDIO, MAX, MIN) para automatizar análisis y gráficos en tiempo real.",
+        "B": "Cambiar el color de fondo de las celdas para resaltar los resultados.",
+        "C": "Exportar la tabla como imagen JPG antes de analizar los datos.",
+        "D": "Realizar todos los cálculos únicamente con calculadora de bolsillo."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "El uso inteligente de fórmulas y referencias dinámicas en hojas de cálculo desarrolla literacidad de datos y permite analizar tendencias y escenarios automáticamente."
+    },
+    {
+      "id": "ip19-06",
+      "numero": 6,
+      "area": "Personalización de Entornos Virtuales",
+      "enunciado": "Una estudiante crea un portafolio digital organizado por áreas, configura etiquetas temáticas para sus evidencias multimedia y ajusta la privacidad de sus carpetas antes de compartirlas con su tutora. ¿Qué capacidad de la Competencia 28 está demostrando?",
+      "opciones": {
+        "A": "Personaliza entornos virtuales, organizando y adecuando el espacio digital según sus propósitos de aprendizaje.",
+        "B": "Ensambla físicamente fuentes de alimentación.",
+        "C": "Realiza mantenimiento correctivo de proyectores.",
+        "D": "Reproduce contenidos pasivamente sin criterio."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Personalizar entornos virtuales implica configurar, organizar y adaptar plataformas y herramientas digitales de manera coherente con las metas personales de estudio."
+    },
+    {
+      "id": "ip19-07",
+      "numero": 7,
+      "area": "Creación de Objetos Virtuales",
+      "enunciado": "En lugar de entregar un resumen escrito lineal sobre la historia de su comunidad, los estudiantes diseñan una línea de tiempo interactiva con audios de entrevistas a sabios locales, mapas georreferenciados y fotografías documentadas. ¿Qué capacidad se moviliza principalmente?",
+      "opciones": {
+        "A": "Crea objetos virtuales en diversos formatos integrando lenguajes multimedia con sentido comunicativo.",
+        "B": "Memoriza definiciones teóricas de hardware.",
+        "C": "Copia exactamente un artículo enciclopédico.",
+        "D": "Evalúa únicamente la velocidad de conexión Wi-Fi."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Crear objetos virtuales en diversos formatos supone diseñar producciones digitales originales (podcasts, infografías interactivas, animaciones) para comunicar aprendizajes."
+    },
+    {
+      "id": "ip19-08",
+      "numero": 8,
+      "area": "Gamificación Pedagógica",
+      "enunciado": "Un docente desea incorporar elementos de gamificación en su plataforma educativa virtual. ¿Qué diseño garantiza un impacto pedagógico real más allá de una motivación meramente superficial?",
+      "opciones": {
+        "A": "Repartir puntos por cualquier clic sin relación con el desempeño.",
+        "B": "Alinear retos progresivos, insignias por dominio de criterios, narrativa significativa y retroalimentación formativa sobre el proceso.",
+        "C": "Castigar con pérdida de calificación a quienes participen lento.",
+        "D": "Reemplazar todos los propósitos curriculares por videojuegos comerciales sin mediación."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La gamificación efectiva emplea mecánicas lúdicas (retos graduados, feedback inmediato, autonomía y narrativa) al servicio de los propósitos de aprendizaje y la motivación intrínseca."
+    },
+    {
+      "id": "ip19-09",
+      "numero": 9,
+      "area": "Aprendizaje Conectado y Comunidades",
+      "enunciado": "Un DAIP coordina un proyecto interescolar donde estudiantes de zona urbana y zona rural intercambian registros sobre biodiversidad mediante foros moderados y videoconferencias. ¿Qué enfoque de aprendizaje con tecnologías sustenta esta práctica?",
+      "opciones": {
+        "A": "Aprendizaje en red y colaboración auténtica que amplía las fronteras del aula.",
+        "B": "Aislamiento curricular centrado solo en ejercicios locales.",
+        "C": "Transmisión unidireccional sin interacción.",
+        "D": "Competencia individual excluyente."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Las tecnologías digitales permiten conectar comunidades distantes para co-investigar problemas reales, enriqueciendo la perspectiva intercultural y el diálogo científico."
+    },
+    {
+      "id": "ip19-10",
+      "numero": 10,
+      "area": "Gestión del Aula de Innovación",
+      "enunciado": "Al detectar brechas de conectividad en algunos hogares, el DAIP propone combinar recursos descargables fuera de línea (offline) con sesiones presenciales de producción en las laptops escolares. ¿Qué principio de gestión innovadora aplica?",
+      "opciones": {
+        "A": "Equidad digital y pertinencia contextual para asegurar que ningún estudiante quede excluido del aprendizaje con TIC.",
+        "B": "Exigir conectividad de fibra óptica domiciliaria como requisito eliminatorio.",
+        "C": "Suspender toda actividad digital durante el año lectivo.",
+        "D": "Dejar las tareas digitales solo para quienes tengan equipo propio."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "La gestión innovadora con equidad adapta soluciones tecnológicas al contexto real (recursos offline, repositorios locales, uso planificado del equipamiento escolar) para garantizar oportunidades para todos."
+    }
+  ]
+}

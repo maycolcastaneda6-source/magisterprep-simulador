@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2023-ept",
+  "titulo": "Nombramiento y Contrato 2023 · Educación para el Trabajo (EPT)",
+  "descripcion": "Casuística especializada de Educación para el Trabajo (Competencia 27): Design Thinking, Lean Canvas, prototipado, validación de hipótesis y punto de equilibrio.",
+  "anio": 2023,
+  "proceso": "Nombramiento y Contrato",
+  "especialidad": "Educación para el Trabajo (EPT)",
+  "nivel": "Secundaria",
+  "bloque": "Educación para el Trabajo (EPT)",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "ept23-01",
+      "numero": 1,
+      "area": "Design Thinking",
+      "enunciado": "Un equipo de estudiantes de cuarto de secundaria quiere diseñar un servicio para reducir el desperdicio de alimentos en el quiosco escolar. Antes de proponer soluciones, entrevistan a estudiantes, padres y concesionarios, y observan los horarios de recreo. ¿A qué fase del Design Thinking corresponde esta acción?",
+      "opciones": {
+        "A": "Prototipar, porque ya están construyendo el producto mínimo viable.",
+        "B": "Empatizar, porque buscan comprender profundamente las necesidades, hábitos y frustraciones reales de los usuarios.",
+        "C": "Evaluar, porque miden las ventas finales del servicio.",
+        "D": "Idear, porque realizan una lluvia de ideas sin contacto con el usuario."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La fase Empatizar es el punto de partida del Design Thinking: mediante observación y entrevistas en contexto se descubren necesidades explícitas y latentes antes de definir el problema o idear soluciones."
+    },
+    {
+      "id": "ept23-02",
+      "numero": 2,
+      "area": "Lean Canvas y Emprendimiento",
+      "enunciado": "En la elaboración del lienzo Lean Canvas para un emprendimiento escolar de cuadernos ecológicos con papel reciclado, un grupo redacta: «Cuadernos personalizables hechos a mano que duran todo el año escolar a mitad de precio que las marcas comerciales». ¿En qué bloque del lienzo debe ubicarse esta formulación?",
+      "opciones": {
+        "A": "Estructura de costos.",
+        "B": "Propuesta de valor única.",
+        "C": "Métricas clave.",
+        "D": "Canales de distribución."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La Propuesta de Valor Única explica de manera clara y convincente por qué el producto o servicio es diferente, relevante y merece ser elegido por el segmento de clientes."
+    },
+    {
+      "id": "ept23-03",
+      "numero": 3,
+      "area": "Prototipado y Validación",
+      "enunciado": "Un equipo de EPT diseñó una solución comercial para conectar a agricultores locales con consumidores del distrito. Antes de invertir en el desarrollo completo del servicio, elaboran maquetas simples en cartulina y flujos de atención para que diez vecinos simulen un pedido y opinen sobre la facilidad de uso. ¿Cuál es el propósito pedagógico y técnico de esta decisión?",
+      "opciones": {
+        "A": "Evitar planificar los procesos productivos del bimestre.",
+        "B": "Validar tempranamente supuestos con usuarios reales a bajo costo y tiempo antes de invertir en la producción final.",
+        "C": "Presentar el producto terminado a una feria empresarial regional.",
+        "D": "Sustituir el análisis de costos por dibujos decorativos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El prototipado rápido de baja fidelidad permite fallar temprano y barato, recoger retroalimentación auténtica del usuario (Malla Receptora de Información) e iterar antes de producir a mayor escala."
+    },
+    {
+      "id": "ept23-04",
+      "numero": 4,
+      "area": "Gestión de Proyectos EPT",
+      "enunciado": "Al calcular el punto de equilibrio de un proyecto productivo de mermeladas artesanales, los estudiantes determinan que sus costos fijos mensuales son S/ 300, el costo variable por frasco es S/ 4 y el precio de venta por frasco es S/ 10. ¿Cuántos frascos deben vender como mínimo al mes para no perder ni ganar?",
+      "opciones": {
+        "A": "30 frascos.",
+        "B": "50 frascos.",
+        "C": "75 frascos.",
+        "D": "100 frascos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Punto de equilibrio = Costos Fijos / (Precio de Venta Unitario - Costo Variable Unitario) = 300 / (10 - 4) = 300 / 6 = 50 frascos."
+    },
+    {
+      "id": "ept23-05",
+      "numero": 5,
+      "area": "Design Thinking",
+      "enunciado": "Tras realizar las entrevistas de empatía, un grupo formula su Punto de Vista (POV) así: «Los adultos mayores del barrio necesitan una forma sencilla de recordar la toma de sus medicamentos porque suelen confundir los horarios cuando viven solos». ¿Qué paso sigue inmediatamente en la metodología?",
+      "opciones": {
+        "A": "Redactar la pregunta retadora '¿Cómo podríamos...?' para abrir la fase de Ideación.",
+        "B": "Calcular la tasa interna de retorno del proyecto a cinco años.",
+        "C": "Imprimir los empaques finales del producto.",
+        "D": "Repetir exactamente el mismo cuestionario sin cambios."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Luego de sintetizar la fase Definir en un POV (Usuario + Necesidad + Insight), se formula la pregunta '¿Cómo podríamos...?' (How Might We) que sirve de puente directo hacia la fase Idear."
+    },
+    {
+      "id": "ept23-06",
+      "numero": 6,
+      "area": "Evaluación en EPT",
+      "enunciado": "Para evaluar la capacidad 'Trabaja cooperativamente para lograr objetivos y metas' en el área de EPT, ¿qué instrumento y evidencia resulta más coherente con el enfoque por competencias?",
+      "opciones": {
+        "A": "Una prueba escrita individual sobre la definición teórica de liderazgo.",
+        "B": "Una rúbrica analítica aplicada durante las sesiones de taller junto con registros de coevaluación y bitácora de roles asumidos.",
+        "C": "Calificar únicamente la presentación estética del producto el último día del trimestre.",
+        "D": "Asignar la misma nota a todo el grupo sin observar la participación real."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El trabajo cooperativo se evidencia en la acción real del equipo: cumplir roles, gestionar desacuerdos y aportar metas compartidas, lo cual requiere observación sistemática con rúbrica y coevaluación."
+    },
+    {
+      "id": "ept23-07",
+      "numero": 7,
+      "area": "Lean Canvas y Validación",
+      "enunciado": "En el bloque 'Problema' del Lean Canvas, un equipo de quinto de secundaria incluye también el listado de productos existentes en el mercado que los clientes ya usan para resolver hoy esa necesidad. ¿A qué elemento complementario de ese bloque corresponde dicho registro?",
+      "opciones": {
+        "A": "Alternativas existentes.",
+        "B": "Flujo de ingresos recurrentes.",
+        "C": "Ventaja especial o injusta.",
+        "D": "Canales de adquisición orgánica."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "El bloque Problema del Lean Canvas incorpora las 'Alternativas existentes' para comprender con qué soluciones reales compite el emprendimiento y dónde radican las brechas de mejora."
+    },
+    {
+      "id": "ept23-08",
+      "numero": 8,
+      "area": "Procesos Productivos y Habilidades Técnicas",
+      "enunciado": "En un taller de confecciones textiles de EPT, los estudiantes elaboran un Diagrama de Operaciones del Proceso (DOP) antes de cortar las telas de un pedido de polos deportivos. ¿Cuál es la principal utilidad técnica de esta herramienta?",
+      "opciones": {
+        "A": "Reemplazar la supervisión de seguridad en máquinas remalladoras.",
+        "B": "Visualizar la secuencia cronológica de operaciones e inspecciones para optimizar tiempos, insumos y control de calidad.",
+        "C": "Calcular únicamente el impuesto a la renta anual.",
+        "D": "Elegir los colores de las etiquetas publicitarias."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La capacidad 'Aplica habilidades técnicas' incluye planificar la producción mediante diagramas de flujo y DOP para estandarizar secuencias, reducir mermas y asegurar calidad."
+    },
+    {
+      "id": "ept23-09",
+      "numero": 9,
+      "area": "Seguridad e Higiene en el Taller",
+      "enunciado": "Durante una práctica de carpintería y ebanistería escolar, un estudiante intenta operar la sierra caladora sin gafas de protección ni recogerse el cabello largo para terminar más rápido. ¿Cuál debe ser la intervención inmediata del docente de EPT?",
+      "opciones": {
+        "A": "Permitirlo por única vez debido al poco tiempo disponible.",
+        "B": "Detener la operación de inmediato, exigir el Equipo de Protección Personal (EPP) obligatorio y reflexionar con el estudiante sobre la cultura preventiva en el trabajo.",
+        "C": "Dejar que otro compañero lo reemplace también sin protección.",
+        "D": "Desconectar todas las herramientas durante el resto del año."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La seguridad ocupacional y la prevención de riesgos son irrenunciables en cualquier especialidad técnica de EPT; la acción preventiva protege la integridad física y forma hábitos laborales responsables."
+    },
+    {
+      "id": "ept23-10",
+      "numero": 10,
+      "area": "Métricas Clave y Comercialización",
+      "enunciado": "Al lanzar un servicio de mantenimiento de bicicletas en el barrio, un equipo de EPT mide cuántas personas preguntan por el servicio, cuántas regresan al mes siguiente y cuántas recomiendan el taller a un amigo. ¿Qué bloque del Lean Canvas están gestionando con estos indicadores?",
+      "opciones": {
+        "A": "Estructura de costos fijos.",
+        "B": "Métricas clave (adquisición, retención y referencia).",
+        "C": "Inventario de materia prima.",
+        "D": "Normativa tributaria municipal."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Las métricas clave permiten tomar decisiones basadas en evidencia sobre el desempeño real de la propuesta de valor, midiendo captación, recurrencia y satisfacción de clientes."
+    }
+  ]
+}

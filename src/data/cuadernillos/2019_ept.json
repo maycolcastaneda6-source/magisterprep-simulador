@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2019-ept",
+  "titulo": "Nombramiento Docente 2019 · Educación para el Trabajo (EPT)",
+  "descripcion": "Evaluación de emprendimiento escolar y gestión productiva en EPT: Malla Receptora, estrategia AIDA, presupuestos dinámicos, segmentación y organización de equipos.",
+  "anio": 2019,
+  "proceso": "Nombramiento",
+  "especialidad": "Educación para el Trabajo (EPT)",
+  "nivel": "Secundaria",
+  "bloque": "Educación para el Trabajo (EPT)",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "ept19-01",
+      "numero": 1,
+      "area": "Emprendimiento EPT",
+      "enunciado": "Un grupo de estudiantes de EPT produce agendas artesanales. Al analizar sus ventas del primer mes, notan que los clientes elogian las portadas, pero devuelven varias agendas porque las hojas se desprenden del espiral. ¿Qué técnica de mejora deben aplicar usando la Malla Receptora de Información?",
+      "opciones": {
+        "A": "Ignorar las críticas y subir el precio para cubrir pérdidas.",
+        "B": "Registrar las críticas constructivas y ajustar el prototipo mejorando la calidad del encuadernado antes de producir un nuevo lote.",
+        "C": "Cambiar completamente de rubro sin analizar la causa raíz.",
+        "D": "Prohibir reclamos una vez entregado el producto."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La Malla Receptora de Información organiza hallazgos de evaluación en cuatro cuadrantes (cosas interesantes, críticas constructivas, preguntas y nuevas ideas) para iterar y perfeccionar la solución."
+    },
+    {
+      "id": "ept19-02",
+      "numero": 2,
+      "area": "Marketing y Comercialización EPT",
+      "enunciado": "En la etapa de difusión de un proyecto de repostería saludable en EPT, los estudiantes aplican la estrategia AIDA en sus piezas promocionales. ¿Qué significan en orden las siglas de esta técnica?",
+      "opciones": {
+        "A": "Análisis, Inversión, Distribución y Auditoría.",
+        "B": "Atención, Interés, Deseo y Acción.",
+        "C": "Ahorro, Innovación, Diseño y Administración.",
+        "D": "Aprobación, Impulso, Demanda y Alianza."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La técnica AIDA estructura mensajes persuasivos captando la Atención, despertando el Interés, generando Deseo por los beneficios y cerrando con un llamado claro a la Acción."
+    },
+    {
+      "id": "ept19-03",
+      "numero": 3,
+      "area": "Presupuestos y Costos en EPT",
+      "enunciado": "Al elaborar hojas de cálculo para el presupuesto de costos de un taller de serigrafía en EPT, los estudiantes escriben manualmente los resultados de cada suma en lugar de usar fórmulas. Cuando varía el precio de las tintas, todo el presupuesto queda desactualizado. ¿Qué principio de gestión productiva deben incorporar?",
+      "opciones": {
+        "A": "Uso de referencias de celda dinámicas y funciones (SUMA, PRODUCTO) para recalcular costos unitarios y márgenes automáticamente.",
+        "B": "Cambiar el color de fondo de las celdas para resaltar los totales.",
+        "C": "Exportar la tabla como imagen JPG antes de hacer cálculos.",
+        "D": "Realizar todas las operaciones con calculadora de bolsillo."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Aprovechar referencias relativas y absolutas en hojas de cálculo automatiza modelos de costos y permite simular variaciones de insumos y precios de venta."
+    },
+    {
+      "id": "ept19-04",
+      "numero": 4,
+      "area": "Segmentación de Clientes",
+      "enunciado": "Un equipo afirma: «Nuestro segmento de clientes para estas mochilas ergonómicas son todas las personas del país entre 5 y 80 años». ¿Por qué es necesario ayudarlos a replantear esta definición?",
+      "opciones": {
+        "A": "Porque en un emprendimiento inicial es imposible atender a un público tan amplio sin diluir la propuesta de valor; conviene definir un nicho específico de primeros adoptantes (Early Adopters).",
+        "B": "Porque las personas mayores de 50 años no usan mochilas.",
+        "C": "Porque la legislación escolar prohíbe vender mochilas.",
+        "D": "Porque un segmento nunca debe incluir edades."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "En Lean Startup y Design Thinking, intentar vender 'a todo el mundo' impide diseñar mensajes y soluciones efectivas. Focalizarse en los Early Adopters permite validar y crecer sosteniblemente."
+    },
+    {
+      "id": "ept19-05",
+      "numero": 5,
+      "area": "Design Thinking (Fase Idear)",
+      "enunciado": "Durante la fase Idear, un estudiante critica inmediatamente la propuesta de un compañero diciendo: «Eso es imposible y demasiado caro, ni lo anotes». ¿Qué principio de la lluvia de ideas debe recordar el docente al equipo?",
+      "opciones": {
+        "A": "Elegir una sola idea antes de empezar la sesión.",
+        "B": "Diferir el juicio crítico durante la divergencia para fomentar la fluidez y originalidad de múltiples alternativas antes de seleccionar.",
+        "C": "Permitir únicamente ideas ya existentes en el mercado.",
+        "D": "Evaluar el costo contable exacto de cada palabra dicha."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En la etapa divergente de Idear se suspende el juicio temprano para no bloquear la creatividad; la evaluación y selección por criterios (viabilidad, deseabilidad, factibilidad) ocurre después en la fase convergente."
+    },
+    {
+      "id": "ept19-06",
+      "numero": 6,
+      "area": "Gestión de Proyectos EPT",
+      "enunciado": "Al elaborar la matriz de roles de una mini-empresa escolar, los estudiantes distribuyen responsabilidades según sus fortalezas: Gerencia General, Producción, Finanzas, Marketing y Logística. ¿Qué valor formativo tiene esta organización en EPT?",
+      "opciones": {
+        "A": "Reproducir jerarquías autoritarias sin rendición de cuentas.",
+        "B": "Desarrollar habilidades socioemocionales de liderazgo, responsabilidad compartida y toma de decisiones reales en equipo.",
+        "C": "Evitar que algunos estudiantes participen en las ventas.",
+        "D": "Sustituir todas las áreas curriculares por contabilidad pura."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La organización en equipos de proyecto con roles claros entrena habilidades blandas y técnicas (comunicación, cumplimiento de metas, gestión colaborativa) esenciales para la empleabilidad y el emprendimiento."
+    },
+    {
+      "id": "ept19-07",
+      "numero": 7,
+      "area": "Estructura de Costos",
+      "enunciado": "Un equipo que elabora jabones artesanales clasifica sus gastos mensuales: alquiler del local, glicerina, aceites esenciales, cajas de empaque y servicio básico fijo de agua. ¿Cuáles corresponden específicamente a costos variables?",
+      "opciones": {
+        "A": "El alquiler del local y el servicio básico fijo.",
+        "B": "La glicerina, los aceites esenciales y las cajas de empaque, porque aumentan proporcionalmente con cada unidad producida.",
+        "C": "Únicamente el alquiler del local.",
+        "D": "Ninguno, porque todo gasto es fijo en un emprendimiento escolar."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Los costos variables cambian en función directa del volumen de producción (materia prima, insumos y empaques unitarios), mientras los costos fijos permanecen constantes independientemente de cuánto se produzca."
+    },
+    {
+      "id": "ept19-08",
+      "numero": 8,
+      "area": "Canales de Distribución",
+      "enunciado": "Un proyecto de EPT vende snacks saludables tanto en una tienda física escolar (canal físico) como mediante pedidos por catálogo digital con entrega a domicilio (canal web). ¿Qué estrategia están combinando para acercar su propuesta de valor?",
+      "opciones": {
+        "A": "Integración multicanal coherente con los hábitos de compra de su segmento de clientes.",
+        "B": "Eliminación de la relación con los clientes.",
+        "C": "Reducción forzada de la calidad del empaque.",
+        "D": "Monopolio de materias primas."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "En el bloque Canales del Lean Canvas, combinar puntos de contacto físicos y digitales amplía el alcance y facilita el recorrido de compra (atracción, venta y posventa)."
+    },
+    {
+      "id": "ept19-09",
+      "numero": 9,
+      "area": "Emprendimiento Social y Sostenibilidad",
+      "enunciado": "Un grupo de estudiantes identifica que los adultos mayores de su distrito tienen dificultades para acceder a hortalizas frescas a bajo costo y diseñan un biohuerto comunitario autosostenible reinvirtiendo el 70% de excedentes en ampliar módulos para familias vulnerables. ¿Cómo se caracteriza este proyecto en EPT?",
+      "opciones": {
+        "A": "Como un proyecto de emprendimiento social, pues prioriza resolver una problemática comunitaria con sostenibilidad financiera.",
+        "B": "Como una actividad asistencialista sin gestión económica.",
+        "C": "Como un monopolio especulativo de alimentos.",
+        "D": "Como una práctica desconectada de la Competencia 27."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "La Competencia 27 abarca tanto emprendimientos económicos como sociales; estos últimos buscan impacto positivo en el bienestar colectivo manteniendo viabilidad operativa y financiera."
+    },
+    {
+      "id": "ept19-10",
+      "numero": 10,
+      "area": "Control de Calidad y Mejora Continua",
+      "enunciado": "Antes de entregar un lote de 40 bolsas reutilizables confeccionadas en el taller de EPT, los estudiantes revisan costuras, resistencia de asas y acabado final usando una lista de verificación técnica. ¿Qué fase de la gestión productiva están ejecutando?",
+      "opciones": {
+        "A": "Control de calidad previo a la comercialización para garantizar la satisfacción del cliente y reducir devoluciones.",
+        "B": "Segmentación demográfica inicial.",
+        "C": "Lluvia de ideas divergente.",
+        "D": "Cierre contable anual."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Verificar estándares de calidad en cada etapa y antes de la entrega consolida la confianza del usuario, minimiza reprocesos y fortalece la cultura de mejora continua en el taller."
+    }
+  ]
+}

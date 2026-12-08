@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2023-innovacion-pedagogica",
+  "titulo": "Nombramiento y Contrato 2023 · Innovación Pedagógica",
+  "descripcion": "Casuística especializada para Docente de Aula de Innovación Pedagógica (DAIP): modelos SAMR y TPACK, entornos virtuales, pensamiento computacional y ciudadanía digital.",
+  "anio": 2023,
+  "proceso": "Nombramiento y Contrato",
+  "especialidad": "Innovación Pedagógica",
+  "nivel": "Educación Básica",
+  "bloque": "Innovación Pedagógica",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "ip23-01",
+      "numero": 1,
+      "area": "Integración TIC (Modelo SAMR)",
+      "enunciado": "Una docente de Innovación Pedagógica observa que los docentes de su institución solo usan la pizarra digital para proyectar diapositivas con texto que los estudiantes copian en sus cuadernos. Según el modelo SAMR de integración tecnológica, ¿en qué nivel se encuentra esta práctica y hacia qué nivel debería avanzar?",
+      "opciones": {
+        "A": "Se encuentra en Redefinición y debe retroceder a Sustitución.",
+        "B": "Se encuentra en Sustitución, sin mejora funcional significativa; conviene avanzar hacia Modificación o Redefinición mediante actividades colaborativas e interactivas.",
+        "C": "Se encuentra en Transformación plena porque utiliza hardware moderno.",
+        "D": "No aplica el modelo SAMR porque solo contempla software de programación."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En el modelo SAMR (Puentedura), reemplazar la pizarra tradicional por diapositivas estáticas es mera Sustitución. La innovación pedagógica apunta a Modificación y Redefinición, creando experiencias de aprendizaje inviables sin tecnología."
+    },
+    {
+      "id": "ip23-02",
+      "numero": 2,
+      "area": "Pensamiento Computacional",
+      "enunciado": "Para resolver el reto de automatizar el riego de un invernadero escolar en el Aula de Innovación, el docente pide a los estudiantes que dividan el problema en subproblemas manejables: medición de humedad, activación de bomba, registro de datos y alertas visuales. ¿Qué habilidad del pensamiento computacional están aplicando?",
+      "opciones": {
+        "A": "Descomposición.",
+        "B": "Compilación binaria.",
+        "C": "Depuración aleatoria.",
+        "D": "Cifrado simétrico."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Los cuatro pilares del pensamiento computacional son descomposición, reconocimiento de patrones, abstracción y diseño de algoritmos. Dividir un sistema complejo en partes manejables corresponde a la descomposición."
+    },
+    {
+      "id": "ip23-03",
+      "numero": 3,
+      "area": "Ciudadanía Digital y Ética",
+      "enunciado": "Durante la elaboración de una revista escolar digital, un estudiante descarga fotografías de Internet sin licencia para incluirlas como propias en los artículos. ¿Qué orientación pedagógica debe brindar el Docente de Innovación Pedagógica?",
+      "opciones": {
+        "A": "Permitir el uso mientras no haya reclamo judicial directo contra la escuela.",
+        "B": "Orientar sobre derechos de autor y uso de bancos con licencias Creative Commons o producción de fotografías propias debidamente citadas.",
+        "C": "Indicar que todo contenido público en buscadores carece de propiedad intelectual.",
+        "D": "Recortar las marcas de agua de las imágenes para mejorar su apariencia."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La competencia transversal 'Se desenvuelve en entornos virtuales' exige ciudadanía digital ética: respetar la propiedad intelectual, citar fuentes y emplear recursos con licencias abiertas como Creative Commons."
+    },
+    {
+      "id": "ip23-04",
+      "numero": 4,
+      "area": "Gestión Autónoma en Entornos Virtuales",
+      "enunciado": "Un docente de Aula de Innovación diseña una experiencia basada en Aprendizaje Basado en Proyectos (ABP) donde cada equipo organiza sus avances semanales en un tablero digital tipo Kanban (Por hacer, En proceso, Terminado). ¿Qué competencia transversal fortalece principalmente esta estrategia?",
+      "opciones": {
+        "A": "Gestiona su aprendizaje de manera autónoma.",
+        "B": "Asume una vida saludable.",
+        "C": "Aprecia de manera crítica manifestaciones artístico-culturales.",
+        "D": "Construye interpretaciones históricas."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "El uso de tableros Kanban permite planificar metas, monitorear tiempos, detectar cuellos de botella y ajustar estrategias de trabajo, núcleo de la competencia 'Gestiona su aprendizaje de manera autónoma'."
+    },
+    {
+      "id": "ip23-05",
+      "numero": 5,
+      "area": "Modelo TPACK",
+      "enunciado": "Una profesora de Ciencias Sociales quiere usar mapas satelitales interactivos para analizar cambios territoriales, pero solo conoce el manejo técnico de la herramienta y no cómo vincularla con la secuencia didáctica de indagación histórica. Desde el modelo TPACK, ¿qué intersección requiere fortalecer junto al DAIP?",
+      "opciones": {
+        "A": "Únicamente el conocimiento técnico de hardware de red.",
+        "B": "El Conocimiento Tecnológico Pedagógico del Contenido (TPACK), integrando herramienta digital, estrategia didáctica y propósito disciplinar.",
+        "C": "La administración exclusiva del inventario de tabletas.",
+        "D": "La memorización de comandos de sistema operativo sin contexto curricular."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El marco TPACK (Mishra y Koehler) plantea que la innovación efectiva ocurre cuando se articulan armónicamente el conocimiento disciplinar (CK), pedagógico (PK) y tecnológico (TK)."
+    },
+    {
+      "id": "ip23-06",
+      "numero": 6,
+      "area": "Accesibilidad Digital y DUA",
+      "enunciado": "En un aula inclusiva hay estudiantes con baja visión y otros con dificultades de comprensión lectora. Al diseñar objetos virtuales de aprendizaje para toda la clase, ¿qué acción refleja mejor los principios del Diseño Universal para el Aprendizaje (DUA)?",
+      "opciones": {
+        "A": "Subir únicamente archivos PDF escaneados como imagen sin texto seleccionable.",
+        "B": "Ofrecer materiales multimodales con texto alternativo en imágenes, subtítulos en videos, alto contraste y opciones de audio o lectura fácil.",
+        "C": "Excluir a dichos estudiantes de las actividades en el Aula de Innovación.",
+        "D": "Reducir el tamaño de la fuente para que quepa más contenido en una pantalla."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El DUA promueve múltiples formas de representación, acción/expresión e implicación. Los recursos digitales accesibles (alt-text, subtítulos, audio, contraste) eliminan barreras para toda la comunidad."
+    },
+    {
+      "id": "ip23-07",
+      "numero": 7,
+      "area": "Curación y Evaluación de Información",
+      "enunciado": "Al investigar sobre cambio climático, varios estudiantes copian datos de blogs anónimos sin fecha ni fuentes científicas. ¿Qué estrategia didáctica debe promover el DAIP para desarrollar la búsqueda crítica de información?",
+      "opciones": {
+        "A": "Prohibir el uso de Internet y entregar un único folleto impreso.",
+        "B": "Guiar la aplicación de criterios de confiabilidad (autoría, vigencia, respaldo institucional, contraste entre fuentes) mediante listas de cotejo de curación.",
+        "C": "Aceptar cualquier resultado que aparezca en el primer puesto del buscador.",
+        "D": "Evaluar únicamente la cantidad de enlaces pegados al final del documento."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La capacidad 'Gestiona información del entorno virtual' implica seleccionar, evaluar críticamente y contrastar fuentes digitales con rigor antes de transformarlas en conocimiento."
+    },
+    {
+      "id": "ip23-08",
+      "numero": 8,
+      "area": "Interacción en Entornos Virtuales",
+      "enunciado": "Para fomentar la co-construcción de conocimiento entre secciones de distintos turnos, un docente propone usar un documento colaborativo en la nube donde cada equipo redacta aportes y deja comentarios argumentados sobre el trabajo de sus pares. ¿Qué capacidad de la Competencia 28 se prioriza?",
+      "opciones": {
+        "A": "Personaliza entornos virtuales únicamente cambiando fondos de pantalla.",
+        "B": "Interactúa en entornos virtuales, participando en redes de aprendizaje colaborativo con respeto y netiqueta.",
+        "C": "Instala controladores de impresora en red local.",
+        "D": "Transfiere archivos manualmente en memorias USB."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Interactuar en entornos virtuales consiste en comunicarse, compartir saberes y construir producciones conjuntas en espacios digitales aplicando normas de convivencia virtual (netiqueta)."
+    },
+    {
+      "id": "ip23-09",
+      "numero": 9,
+      "area": "Robótica Educativa y Abstracción",
+      "enunciado": "Al programar un robot seguidor de línea con sensores infrarrojos, los estudiantes identifican que el mismo bloque lógico de detección funciona tanto en pistas rectas como en curvas suaves si se parametriza la velocidad de giro. ¿Qué proceso del pensamiento computacional están ejercitando?",
+      "opciones": {
+        "A": "Reconocimiento de patrones y abstracción para generalizar la solución.",
+        "B": "Fragmentación física del chasis.",
+        "C": "Copia mecánica sin comprensión de variables.",
+        "D": "Eliminación de sensores de entrada."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Identificar similitudes entre situaciones (patrones) y extraer las variables esenciales (abstracción) permite crear soluciones reutilizables en robótica y programación educativa."
+    },
+    {
+      "id": "ip23-10",
+      "numero": 10,
+      "area": "Evaluación Formativa Digital",
+      "enunciado": "Un docente aplica un cuestionario interactivo en tiempo real al cierre de la clase y detecta que el 65% de los estudiantes confunde dos conceptos clave. ¿Cuál es el uso pedagógico más pertinente de estos datos inmediatos?",
+      "opciones": {
+        "A": "Publicar el ranking de los últimos lugares para presionar al grupo.",
+        "B": "Analizar el error común junto al grupo y reajustar la siguiente sesión con andamiaje focalizado y retroalimentación oportuna.",
+        "C": "Cerrar el tema definitivamente porque la herramienta ya emitió una nota numérica.",
+        "D": "Repetir exactamente el mismo cuestionario sin explicación alguna."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El valor innovador de las herramientas de evaluación digital radica en la analítica inmediata del aprendizaje para tomar decisiones oportunas de retroalimentación y reajuste didáctico."
+    }
+  ]
+}

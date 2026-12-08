@@ -140,14 +140,14 @@ export function AccessGateView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Editorial Visual Column */}
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-            <div className="h-52 lg:h-64 bg-slate-100 relative overflow-hidden">
+            <div className="h-64 lg:h-72 bg-slate-100 relative overflow-hidden">
               {!heroImageError ? (
                 <img
-                  src="/src/assets/images/hero_teacher_study_1796699825152.jpg"
-                  alt="Escritorio académico de preparación docente"
+                  src="/assets/aistudio/Gemini_Generated_Image_j4bx78j4bx78j4bx_c0a7f15b.jpeg"
+                  alt="Docentes colaborando con laptop y cuadernos en sala de estudio"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImageError(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-100 to-slate-200">
@@ -168,7 +168,7 @@ export function AccessGateView({
               </div>
 
               <div className="pt-5 border-t border-slate-100 space-y-2.5 text-xs text-slate-600">
-                <p>Cuadernillos de Bloque Común, Primaria e Innovación / EPT</p>
+                <p>Cuadernillos de Bloque Común, Primaria, Innovación Pedagógica y EPT</p>
                 <p>Modo Simulacro cronometrado y Modo Práctica con feedback</p>
                 <p>Historial de puntajes y revisión pedagógica pregunta por pregunta</p>
               </div>
