@@ -90,6 +90,7 @@ export async function registerStudentAccount(params: {
 
 export async function fetchManagedStudents(token: string): Promise<{
   envCodeConfigured: boolean;
+  envTeacherCodeConfigured?: boolean;
   students: ManagedStudentItem[];
 }> {
   const res = await fetch('/api/students', {

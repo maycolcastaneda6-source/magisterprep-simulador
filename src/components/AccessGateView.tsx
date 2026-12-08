@@ -407,7 +407,7 @@ export function AccessGateView({
                         htmlFor="access-code-input"
                         className="block text-xs font-semibold text-slate-700 mb-1.5"
                       >
-                        Código de acceso del grupo
+                        Código de acceso (Alumno o Docente)
                       </label>
                       <input
                         id="access-code-input"
@@ -415,7 +415,7 @@ export function AccessGateView({
                         required
                         value={accessCode}
                         onChange={(e) => setAccessCode(e.target.value)}
-                        placeholder="Ingresa el código entregado por tu docente"
+                        placeholder="Ingresa el código de alumno o docente"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                       />
                     </div>

@@ -239,20 +239,39 @@ function verifyToken(token: string): SessionUser | null {
   }
 }
 
-function getEnvAccessCode(): string {
+function getEnvStudentAccessCode(): string {
   const val = process.env.STUDENT_ACCESS_CODE;
   return typeof val === 'string' ? val.trim() : '';
 }
 
-function isValidAccessCodeInput(codeInput: string, store: AuthStoreData): boolean {
-  const envCode = getEnvAccessCode();
-  if (envCode.length > 0) {
-    return verifyPlainSecretConstantTime(codeInput, envCode);
+function getEnvTeacherAccessCode(): string {
+  const val = process.env.TEACHER_ACCESS_CODE;
+  return typeof val === 'string' ? val.trim() : '';
+}
+
+function isValidStudentAccessCode(codeInput: string, store: AuthStoreData): boolean {
+  const envStudentCode = getEnvStudentAccessCode();
+  if (envStudentCode.length > 0) {
+    return verifyPlainSecretConstantTime(codeInput, envStudentCode);
   }
   if (store.accessCodeHash) {
     return verifySecretHash(codeInput, store.accessCodeHash);
   }
   return false;
+}
+
+function resolveCodeLoginRole(
+  codeInput: string,
+  store: AuthStoreData
+): { valid: true; role: 'admin' | 'student' } | { valid: false } {
+  const envTeacherCode = getEnvTeacherAccessCode();
+  if (envTeacherCode.length > 0 && verifyPlainSecretConstantTime(codeInput, envTeacherCode)) {
+    return { valid: true, role: 'admin' };
+  }
+  if (isValidStudentAccessCode(codeInput, store)) {
+    return { valid: true, role: 'student' };
+  }
+  return { valid: false };
 }
 
 function normalizeUsername(raw: string): string {
@@ -379,8 +398,9 @@ async function startServer() {
   // --- Auth Status ---
   app.get('/api/auth/status', async (_req: Request, res: Response) => {
     const store = await loadStore();
-    const envCode = getEnvAccessCode();
-    const hasEnvCode = envCode.length > 0;
+    const hasEnvStudentCode = getEnvStudentAccessCode().length > 0;
+    const hasEnvTeacherCode = getEnvTeacherAccessCode().length > 0;
+    const hasEnvCode = hasEnvStudentCode || hasEnvTeacherCode;
     const hasAccessCode = hasEnvCode || Boolean(store.accessCodeHash);
     const needsBootstrap = !hasEnvCode && !store.accessCodeHash && store.users.length === 0;
 
@@ -396,9 +416,10 @@ async function startServer() {
   // --- First-run atomic bootstrap ---
   app.post('/api/auth/bootstrap', authRateLimiter, async (req: Request, res: Response) => {
     const store = await loadStore();
-    const envCode = getEnvAccessCode();
+    const hasEnvCode =
+      getEnvStudentAccessCode().length > 0 || getEnvTeacherAccessCode().length > 0;
 
-    if (envCode.length > 0 || store.accessCodeHash || store.users.length > 0) {
+    if (hasEnvCode || store.accessCodeHash || store.users.length > 0) {
       res.status(409).json({
         error: 'El acceso institucional ya fue configurado previamente.',
       });
@@ -476,7 +497,8 @@ async function startServer() {
       return;
     }
 
-    if (!isValidAccessCodeInput(accessCode, store)) {
+    const resolution = resolveCodeLoginRole(accessCode, store);
+    if (!resolution.valid) {
       res.status(401).json({ error: 'El código de acceso no es válido.' });
       return;
     }
@@ -486,13 +508,13 @@ async function startServer() {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '')
-        .slice(0, 32) || 'alumno';
+        .slice(0, 32) || (resolution.role === 'admin' ? 'docente' : 'alumno');
 
     const sessionUser: SessionUser = {
-      id: `code-${slug}`,
+      id: `${resolution.role === 'admin' ? 'teacher' : 'code'}-${slug}`,
       username: slug,
       displayName: studentName,
-      role: 'student',
+      role: resolution.role,
       authMethod: 'code',
     };
     const token = signToken(sessionUser);
@@ -541,7 +563,7 @@ async function startServer() {
 
     const username = normalizeUsername(rawUsername);
 
-    if (!isValidAccessCodeInput(accessCode, store)) {
+    if (!isValidStudentAccessCode(accessCode, store)) {
       res.status(401).json({ error: 'El código de autorización docente es inválido.' });
       return;
     }
@@ -740,9 +762,11 @@ async function startServer() {
     requireAdmin,
     async (_req: AuthenticatedRequest, res: Response) => {
       const store = await loadStore();
-      const envCodeConfigured = getEnvAccessCode().length > 0;
+      const envCodeConfigured = getEnvStudentAccessCode().length > 0;
+      const envTeacherCodeConfigured = getEnvTeacherAccessCode().length > 0;
       res.json({
         envCodeConfigured,
+        envTeacherCodeConfigured,
         students: store.users.map((u) => ({
           id: u.id,
           username: u.username,
@@ -841,7 +865,7 @@ async function startServer() {
     requireAuth,
     requireAdmin,
     async (req: AuthenticatedRequest, res: Response) => {
-      if (getEnvAccessCode().length > 0) {
+      if (getEnvStudentAccessCode().length > 0) {
         res.status(400).json({
           error:
             'El código está definido por la variable de entorno STUDENT_ACCESS_CODE y tiene prioridad.',

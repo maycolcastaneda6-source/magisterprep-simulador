@@ -37,6 +37,7 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
 
   const [students, setStudents] = useState<ManagedStudentItem[]>([]);
   const [envCodeConfigured, setEnvCodeConfigured] = useState(false);
+  const [envTeacherCodeConfigured, setEnvTeacherCodeConfigured] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -61,6 +62,7 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
       .then(([studentsRes, statusRes]) => {
         setStudents(studentsRes.students);
         setEnvCodeConfigured(studentsRes.envCodeConfigured);
+        setEnvTeacherCodeConfigured(Boolean(studentsRes.envTeacherCodeConfigured));
         setIntegrationStatus(statusRes);
         if (statusRes.cronKeyConfigured) {
           fetchCronJobs(token)
@@ -231,8 +233,15 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
               </div>
               {envCodeConfigured ? (
                 <p className="text-xs text-slate-600">
-                  El código de acceso está gestionado actualmente desde la variable de entorno{' '}
-                  <span className="font-mono">STUDENT_ACCESS_CODE</span>.
+                  El código de alumnos está gestionado desde{' '}
+                  <span className="font-mono">STUDENT_ACCESS_CODE</span>
+                  {envTeacherCodeConfigured ? (
+                    <>
+                      {' '}y el acceso docente desde{' '}
+                      <span className="font-mono">TEACHER_ACCESS_CODE</span>
+                    </>
+                  ) : null}
+                  .
                 </p>
               ) : (
                 <div className="flex flex-col sm:flex-row gap-2.5">
