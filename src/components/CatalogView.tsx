@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, Clock, Search } from 'lucide-react';
 import type { Cuadernillo, ExamAttempt } from '../types/exam';
 
@@ -8,6 +8,19 @@ interface CatalogViewProps {
   onSelectCuadernillo: (cuadernillo: Cuadernillo) => void;
   onOpenHistory: () => void;
 }
+
+const HERO_SLIDES = [
+  {
+    src: '/assets/aistudio/Gemini_Generated_Image_g1qrvvg1qrvvg1qr_5ae6d0f2.jpeg',
+    alt: 'Docente preparando examen en laptop y cuaderno de apuntes',
+    imgClassName: 'absolute top-0 right-0 h-full w-[186%] max-w-none object-cover object-[100%_50%]',
+  },
+  {
+    src: '/assets/aistudio/Teacher_studying_at_computer_b82ea6db_2K_5f5c43f8.jpg',
+    alt: 'Docente estudiando en su laptop con libros de enseñanza y apuntes',
+    imgClassName: 'absolute inset-0 w-full h-full object-cover object-[50%_38%]',
+  },
+] as const;
 
 export function CatalogView({
   cuadernillos,
@@ -19,6 +32,14 @@ export function CatalogView({
   const [selectedYear, setSelectedYear] = useState<string>('todos');
   const [selectedBlock, setSelectedBlock] = useState<string>('todos');
   const [heroImageError, setHeroImageError] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const years = useMemo(() => {
     const uniqueYears = Array.from(new Set(cuadernillos.map((c) => c.anio))).sort((a, b) => b - a);
@@ -121,16 +142,45 @@ export function CatalogView({
           </div>
         </div>
 
-        {/* Right 50%: Clean Photo Panel with Exact Center Division */}
+        {/* Right 50%: Auto-Rotating Clean Photo Panel with Exact Center Division */}
         <div className="relative min-h-[260px] sm:min-h-[300px] md:min-h-[440px] lg:min-h-[460px] overflow-hidden border-t md:border-t-0 md:border-l border-amber-300/30 bg-slate-900">
           {!heroImageError ? (
-            <img
-              src="/assets/aistudio/Gemini_Generated_Image_g1qrvvg1qrvvg1qr_5ae6d0f2.jpeg"
-              alt="Docente preparando examen en laptop y cuaderno de apuntes"
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImageError(true)}
-              className="absolute top-0 right-0 h-full w-[176%] max-w-none object-cover object-[100%_52%]"
-            />
+            <>
+              {HERO_SLIDES.map((slide, index) => (
+                <div
+                  key={slide.src}
+                  aria-hidden={activeSlide !== index}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    activeSlide === index ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                  }`}
+                >
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImageError(true)}
+                    className={slide.imgClassName}
+                  />
+                </div>
+              ))}
+
+              {/* Subtle Slide Switcher */}
+              <div className="absolute bottom-3.5 right-4 z-20 flex items-center gap-1.5 bg-slate-950/55 backdrop-blur-xs px-2.5 py-1.5 rounded-full">
+                {HERO_SLIDES.map((slide, index) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveSlide(index)}
+                    aria-label={`Mostrar imagen ${index + 1} de ${HERO_SLIDES.length}`}
+                    className={`h-1.5 rounded-full transition-all ${
+                      activeSlide === index
+                        ? 'w-5 bg-amber-300'
+                        : 'w-1.5 bg-white/55 hover:bg-white/85'
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-slate-300">
               <BookOpen className="w-10 h-10 text-amber-300 mb-3" />
