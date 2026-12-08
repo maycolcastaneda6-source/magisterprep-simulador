@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Clock, Search } from 'lucide-react';
 import type { Cuadernillo, ExamAttempt } from '../types/exam';
 
 interface CatalogViewProps {
@@ -71,60 +71,80 @@ export function CatalogView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
-      {/* Hero Split Section */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 flex flex-col justify-between">
-          <div>
-            <p className="text-xs font-medium text-blue-700 mb-3">
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden rounded-2xl bg-[#0B172A] border border-slate-800/70 min-h-[380px] sm:min-h-[420px] lg:min-h-[450px] flex items-center">
+        {/* Right-aligned Photo Layer with Exact Aspect Masking */}
+        {!heroImageError && (
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-y-0 right-0 h-full aspect-[1365/768] pointer-events-none select-none"
+          >
+            <img
+              src="/assets/aistudio/Gemini_Generated_Image_g1qrvvg1qrvvg1qr_5ae6d0f2.jpeg"
+              alt=""
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImageError(true)}
+              className="w-full h-full object-cover object-center"
+            />
+            {/* Seamless left fade covering source text region */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B172A] from-[37%] via-[#0B172A]/85 via-[44%] to-transparent to-[58%]" />
+            {/* Upper-left soft shield over headline region above the laptop */}
+            <div className="absolute top-0 left-0 right-0 h-[48%] bg-gradient-to-r from-[#0B172A] from-[43%] via-[#0B172A]/75 via-[49%] to-transparent to-[56%]" />
+          </div>
+        )}
+
+        {/* Extra tablet contrast fade so foreground text stays crisp on md viewports */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block lg:hidden absolute inset-0 bg-gradient-to-r from-[#0B172A] from-45% via-[#0B172A]/80 via-65% to-transparent pointer-events-none"
+        />
+
+        {/* Foreground Interactive Content */}
+        <div className="relative z-10 w-full max-w-2xl p-7 sm:p-10 lg:p-12 space-y-6">
+          <div className="space-y-3">
+            <p className="text-xs font-medium text-amber-200/95 tracking-wide">
               Preparación Docente · Nombramiento y Contrato
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-slate-900 leading-[1.15] text-balance mb-4">
-              Simuladores de examen docente con casuística y retroalimentación
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.1] text-balance">
+              Simuladores de examen docente
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed max-w-2xl mb-8">
-              Entrena con cuadernillos organizados por año y especialidad en Modo Simulacro con cronómetro regresivo o en Modo Práctica con explicación pedagógica inmediata en cada pregunta.
+            <p className="text-base sm:text-xl font-medium text-slate-200 leading-snug">
+              Con casuística y retroalimentación
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <ul className="space-y-2.5 text-sm text-slate-200">
+            <li className="flex items-center gap-2.5">
+              <Clock className="w-4 h-4 text-amber-300 shrink-0" />
+              <span>Modo Simulacro con cronómetro regresivo</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
+              <span>Modo Práctica con explicación pedagógica</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <BookOpen className="w-4 h-4 text-amber-300 shrink-0" />
+              <span>Casos prácticos y cuadernillos 2018–2024</span>
+            </li>
+          </ul>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
               onClick={scrollToCatalog}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-900 bg-gradient-to-r from-[#F2DFC0] to-[#DFC194] hover:from-[#F6E8CE] hover:to-[#E6CBA1] rounded-lg transition-all shadow-sm whitespace-nowrap"
             >
-              <span>Explorar cuadernillos</span>
+              <span>Entrenar Ahora</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={onOpenHistory}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-white border border-white/20 hover:border-white/35 bg-white/5 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap"
             >
               <span>Revisar mis intentos</span>
             </button>
           </div>
-        </div>
-
-        <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video lg:aspect-auto lg:min-h-[280px]">
-          {!heroImageError ? (
-            <img
-              src="/assets/aistudio/Espacio_de_estudio_con_quiz_en_l_nea_c5d67109.png"
-              alt="Espacio de estudio con laptop mostrando simulador de preguntas A, B, C y D junto a cuaderno de apuntes"
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImageError(true)}
-              className="w-full h-full object-cover object-center"
-            />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-100 to-slate-200">
-              <BookOpen className="w-10 h-10 text-slate-500 mb-3" />
-              <p className="text-sm font-medium text-slate-700">
-                Banco de Cuadernillos Docentes
-              </p>
-              <p className="text-xs text-slate-500 mt-1">
-                Bloque Común · Primaria · Innovación Pedagógica · EPT
-              </p>
-            </div>
-          )}
         </div>
       </section>
 
