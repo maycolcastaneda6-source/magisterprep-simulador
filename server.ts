@@ -67,28 +67,97 @@ if (!STORE_PATH.startsWith(DATA_DIR + path.sep)) {
   throw new Error('Invalid data store path');
 }
 
-function loadStore(): AuthStoreData {
-  try {
-    if (!fs.existsSync(STORE_PATH)) {
-      return { accessCodeHash: null, users: [], attempts: [] };
-    }
-    const raw = fs.readFileSync(STORE_PATH, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<AuthStoreData>;
-    return {
-      accessCodeHash: typeof parsed.accessCodeHash === 'string' ? parsed.accessCodeHash : null,
-      users: Array.isArray(parsed.users) ? parsed.users : [],
-      attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
-    };
-  } catch {
-    return { accessCodeHash: null, users: [], attempts: [] };
-  }
+const UPSTASH_KEY = 'magisterprep:store:v1';
+
+// In-memory cache so ephemeral/read-only containers never crash on disk writes
+let memoryStore: AuthStoreData = {
+  accessCodeHash: null,
+  users: [],
+  attempts: [],
+};
+
+function hasUpstashConfig(): boolean {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim() || '';
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim() || '';
+  return url.startsWith('https://') && token.length > 0;
 }
 
-function saveStore(store: AuthStoreData): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+function getStorageMode(): 'upstash-redis' | 'ephemeral-local' {
+  return hasUpstashConfig() ? 'upstash-redis' : 'ephemeral-local';
+}
+
+function normalizeStoreData(parsed: Partial<AuthStoreData> | null | undefined): AuthStoreData {
+  return {
+    accessCodeHash: typeof parsed?.accessCodeHash === 'string' ? parsed.accessCodeHash : null,
+    users: Array.isArray(parsed?.users) ? parsed.users : [],
+    attempts: Array.isArray(parsed?.attempts) ? parsed.attempts : [],
+  };
+}
+
+async function loadStore(): Promise<AuthStoreData> {
+  if (hasUpstashConfig()) {
+    const baseUrl = process.env.UPSTASH_REDIS_REST_URL!.trim().replace(/\/+$/, '');
+    const token = process.env.UPSTASH_REDIS_REST_TOKEN!.trim();
+    try {
+      const res = await fetch(`${baseUrl}/get/${encodeURIComponent(UPSTASH_KEY)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { result?: string | null };
+        if (typeof json.result === 'string' && json.result.length > 0) {
+          const parsed = normalizeStoreData(JSON.parse(json.result) as Partial<AuthStoreData>);
+          memoryStore = parsed;
+          return parsed;
+        }
+        return memoryStore;
+      }
+    } catch {
+      // Fallback to in-memory cache if Upstash is temporarily unreachable
+      return memoryStore;
+    }
   }
-  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), 'utf8');
+
+  try {
+    if (fs.existsSync(STORE_PATH)) {
+      const raw = fs.readFileSync(STORE_PATH, 'utf8');
+      const parsed = normalizeStoreData(JSON.parse(raw) as Partial<AuthStoreData>);
+      memoryStore = parsed;
+      return parsed;
+    }
+  } catch {
+    // Ephemeral/read-only filesystem fallback
+  }
+  return memoryStore;
+}
+
+async function saveStore(store: AuthStoreData): Promise<void> {
+  memoryStore = store;
+
+  if (hasUpstashConfig()) {
+    const baseUrl = process.env.UPSTASH_REDIS_REST_URL!.trim().replace(/\/+$/, '');
+    const token = process.env.UPSTASH_REDIS_REST_TOKEN!.trim();
+    const res = await fetch(`${baseUrl}/set/${encodeURIComponent(UPSTASH_KEY)}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(JSON.stringify(store)),
+    });
+    if (!res.ok) {
+      throw new Error('No se pudo guardar en almacenamiento remoto sin disco.');
+    }
+    return;
+  }
+
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), 'utf8');
+  } catch {
+    // On read-only ephemeral disks without Upstash configured, keep in memoryStore safely
+  }
 }
 
 function hashSecret(secret: string): string {
@@ -117,7 +186,7 @@ function verifyPlainSecretConstantTime(input: string, expected: string): boolean
 function signToken(user: SessionUser): string {
   const payload = {
     ...user,
-    exp: Date.now() + 1000 * 60 * 60 * 12, // 12 hours
+    exp: Date.now() + 1000 * 60 * 60 * 12,
     jti: crypto.randomBytes(12).toString('hex'),
   };
   const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -194,6 +263,37 @@ function isValidUsernameFormat(username: string): boolean {
   return /^[a-z0-9._-]{3,40}$/.test(username);
 }
 
+function isSafePublicMonitorUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host === '169.254.169.254' ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function resolvePublicHealthUrl(req: Request): string {
+  const envUrl = process.env.APP_URL?.trim();
+  const base =
+    envUrl && envUrl !== 'MY_APP_URL' && /^https?:\/\//i.test(envUrl)
+      ? envUrl.replace(/\/+$/, '')
+      : `${req.headers['x-forwarded-proto'] === 'https' ? 'https' : req.protocol}://${req.get('host')}`;
+  return `${base}/api/health`;
+}
+
 // Simple per-IP sliding window rate limiter for auth endpoints
 const authRateMap = new Map<string, number[]>();
 function authRateLimiter(req: Request, res: Response, next: NextFunction): void {
@@ -238,11 +338,47 @@ function requireAdmin(req: AuthenticatedRequest, res: Response, next: NextFuncti
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '256kb' }));
 
+  // --- Keep-Alive & Health Endpoints (for cron-job.org on ephemeral hosts) ---
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      ok: true,
+      service: 'magisterprep',
+      storageMode: getStorageMode(),
+      uptimeSeconds: Math.floor(process.uptime()),
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  app.get('/api/cron/ping', async (req: Request, res: Response) => {
+    const expectedCronSecret = process.env.CRON_SECRET?.trim() || '';
+    if (expectedCronSecret.length > 0) {
+      const authHeader = req.headers.authorization || '';
+      const provided = authHeader.startsWith('Bearer ')
+        ? authHeader.slice('Bearer '.length).trim()
+        : String(req.headers['x-cron-secret'] || '');
+      if (!provided || !verifyPlainSecretConstantTime(provided, expectedCronSecret)) {
+        res.status(401).json({ error: 'Token de cron inválido.' });
+        return;
+      }
+    }
+
+    await loadStore();
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      ok: true,
+      pong: true,
+      storageMode: getStorageMode(),
+      timestamp: new Date().toISOString(),
+    });
+  });
+
   // --- Auth Status ---
-  app.get('/api/auth/status', (_req: Request, res: Response) => {
-    const store = loadStore();
+  app.get('/api/auth/status', async (_req: Request, res: Response) => {
+    const store = await loadStore();
     const envCode = getEnvAccessCode();
     const hasEnvCode = envCode.length > 0;
     const hasAccessCode = hasEnvCode || Boolean(store.accessCodeHash);
@@ -253,12 +389,13 @@ async function startServer() {
       hasEnvCode,
       hasAccessCode,
       totalStudents: store.users.filter((u) => u.role === 'student').length,
+      storageMode: getStorageMode(),
     });
   });
 
-  // --- First-run atomic bootstrap (when STUDENT_ACCESS_CODE unset & no claimed accounts) ---
-  app.post('/api/auth/bootstrap', authRateLimiter, (req: Request, res: Response) => {
-    const store = loadStore();
+  // --- First-run atomic bootstrap ---
+  app.post('/api/auth/bootstrap', authRateLimiter, async (req: Request, res: Response) => {
+    const store = await loadStore();
     const envCode = getEnvAccessCode();
 
     if (envCode.length > 0 || store.accessCodeHash || store.users.length > 0) {
@@ -309,7 +446,7 @@ async function startServer() {
       users: [adminUser],
       attempts: store.attempts,
     };
-    saveStore(nextStore);
+    await saveStore(nextStore);
 
     const sessionUser: SessionUser = {
       id: adminUser.id,
@@ -323,8 +460,8 @@ async function startServer() {
   });
 
   // --- Login via Student Access Code ---
-  app.post('/api/auth/login-code', authRateLimiter, (req: Request, res: Response) => {
-    const store = loadStore();
+  app.post('/api/auth/login-code', authRateLimiter, async (req: Request, res: Response) => {
+    const store = await loadStore();
     const body = req.body as Record<string, unknown>;
     const accessCode = typeof body.accessCode === 'string' ? body.accessCode.trim() : '';
     const studentName =
@@ -344,11 +481,12 @@ async function startServer() {
       return;
     }
 
-    const slug = studentName
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 32) || 'alumno';
+    const slug =
+      studentName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 32) || 'alumno';
 
     const sessionUser: SessionUser = {
       id: `code-${slug}`,
@@ -362,8 +500,8 @@ async function startServer() {
   });
 
   // --- Login via Username & Password ---
-  app.post('/api/auth/login-credentials', authRateLimiter, (req: Request, res: Response) => {
-    const store = loadStore();
+  app.post('/api/auth/login-credentials', authRateLimiter, async (req: Request, res: Response) => {
+    const store = await loadStore();
     const body = req.body as Record<string, unknown>;
     const rawUsername = typeof body.username === 'string' ? body.username : '';
     const password = typeof body.password === 'string' ? body.password : '';
@@ -391,9 +529,9 @@ async function startServer() {
     res.json({ token, user: sessionUser });
   });
 
-  // --- Self-Register Student Account (requires valid institutional access code) ---
-  app.post('/api/auth/register-student', authRateLimiter, (req: Request, res: Response) => {
-    const store = loadStore();
+  // --- Self-Register Student Account ---
+  app.post('/api/auth/register-student', authRateLimiter, async (req: Request, res: Response) => {
+    const store = await loadStore();
     const body = req.body as Record<string, unknown>;
     const accessCode = typeof body.accessCode === 'string' ? body.accessCode.trim() : '';
     const rawUsername = typeof body.username === 'string' ? body.username : '';
@@ -436,7 +574,7 @@ async function startServer() {
       createdAt: new Date().toISOString(),
     };
     store.users.push(newStudent);
-    saveStore(store);
+    await saveStore(store);
 
     const sessionUser: SessionUser = {
       id: newStudent.id,
@@ -454,84 +592,235 @@ async function startServer() {
     res.json({ user: req.sessionUser });
   });
 
-  // --- Admin Student Management ---
-  app.get('/api/students', requireAuth, requireAdmin, (_req: AuthenticatedRequest, res: Response) => {
-    const store = loadStore();
-    const envCodeConfigured = getEnvAccessCode().length > 0;
-    res.json({
-      envCodeConfigured,
-      students: store.users.map((u) => ({
-        id: u.id,
-        username: u.username,
-        displayName: u.displayName,
-        role: u.role,
-        createdAt: u.createdAt,
-      })),
-    });
-  });
-
-  app.post('/api/students', requireAuth, requireAdmin, (req: AuthenticatedRequest, res: Response) => {
-    const store = loadStore();
-    const body = req.body as Record<string, unknown>;
-    const rawUsername = typeof body.username === 'string' ? body.username : '';
-    const password = typeof body.password === 'string' ? body.password : '';
-    const displayName =
-      typeof body.displayName === 'string' ? body.displayName.trim().slice(0, 80) : '';
-    const username = normalizeUsername(rawUsername);
-
-    if (!isValidUsernameFormat(username)) {
-      res.status(400).json({
-        error:
-          'Usuario inválido (3–40 caracteres: letras minúsculas, números, punto, guion o guion bajo).',
+  // --- Admin Infrastructure & cron-job.org Integration ---
+  app.get(
+    '/api/integrations/status',
+    requireAuth,
+    requireAdmin,
+    (req: AuthenticatedRequest, res: Response) => {
+      const cronKeyConfigured = Boolean(process.env.CRONJOB_API_KEY?.trim());
+      const cronSecretConfigured = Boolean(process.env.CRON_SECRET?.trim());
+      res.json({
+        storageMode: getStorageMode(),
+        cronKeyConfigured,
+        cronSecretConfigured,
+        healthUrl: resolvePublicHealthUrl(req),
       });
-      return;
     }
-    if (displayName.length < 2) {
-      res.status(400).json({ error: 'Ingresa el nombre del alumno.' });
-      return;
-    }
-    if (password.length < 6 || password.length > 100) {
-      res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres.' });
-      return;
-    }
-    if (store.users.some((u) => u.username === username)) {
-      res.status(409).json({ error: 'Ese usuario ya existe.' });
-      return;
-    }
+  );
 
-    const newStudent: StoredStudentAccount = {
-      id: `std-${crypto.randomBytes(6).toString('hex')}`,
-      username,
-      displayName,
-      role: 'student',
-      passwordHash: hashSecret(password),
-      createdAt: new Date().toISOString(),
-    };
-    store.users.push(newStudent);
-    saveStore(store);
+  app.get(
+    '/api/integrations/cronjob/jobs',
+    requireAuth,
+    requireAdmin,
+    async (_req: AuthenticatedRequest, res: Response) => {
+      const apiKey = process.env.CRONJOB_API_KEY?.trim() || '';
+      if (!apiKey) {
+        res.status(400).json({ error: 'CRONJOB_API_KEY no está configurada en el servidor.' });
+        return;
+      }
 
-    res.status(201).json({
-      student: {
-        id: newStudent.id,
-        username: newStudent.username,
-        displayName: newStudent.displayName,
-        role: newStudent.role,
-        createdAt: newStudent.createdAt,
-      },
-    });
-  });
+      try {
+        const upstream = await fetch('https://api.cron-job.org/jobs', {
+          headers: { Authorization: `Bearer ${apiKey}` },
+        });
+        if (!upstream.ok) {
+          res.status(502).json({
+            error: `cron-job.org respondió con estado ${upstream.status}. Verifica tu clave API.`,
+          });
+          return;
+        }
+        const data = (await upstream.json()) as {
+          jobs?: Array<{
+            jobId: number;
+            title: string;
+            url: string;
+            enabled: boolean;
+            lastStatus: number;
+          }>;
+        };
+        res.json({
+          jobs: Array.isArray(data.jobs) ? data.jobs : [],
+        });
+      } catch {
+        res.status(502).json({ error: 'No se pudo conectar con la API de cron-job.org.' });
+      }
+    }
+  );
+
+  app.post(
+    '/api/integrations/cronjob/register',
+    requireAuth,
+    requireAdmin,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const apiKey = process.env.CRONJOB_API_KEY?.trim() || '';
+      if (!apiKey) {
+        res.status(400).json({
+          error: 'Configura CRONJOB_API_KEY en los secretos del entorno para crear monitores desde aquí.',
+        });
+        return;
+      }
+
+      const body = req.body as Record<string, unknown>;
+      const intervalMinutes = Number(body.intervalMinutes);
+      const allowedIntervals = [5, 10, 15, 30];
+      const safeInterval = allowedIntervals.includes(intervalMinutes) ? intervalMinutes : 10;
+
+      const targetUrl = resolvePublicHealthUrl(req);
+      if (!isSafePublicMonitorUrl(targetUrl)) {
+        res.status(400).json({
+          error:
+            'La URL pública de la aplicación no es válida para monitoreo externo. Configura APP_URL con tu dominio público HTTPS.',
+        });
+        return;
+      }
+
+      const minutesSchedule: number[] = [];
+      for (let m = 0; m < 60; m += safeInterval) {
+        minutesSchedule.push(m);
+      }
+
+      const cronSecret = process.env.CRON_SECRET?.trim() || '';
+      const jobPayload: Record<string, unknown> = {
+        url: cronSecret ? targetUrl.replace(/\/api\/health$/, '/api/cron/ping') : targetUrl,
+        enabled: true,
+        title: `MagisterPrep Keep-Alive (${safeInterval} min)`,
+        requestMethod: 0,
+        schedule: {
+          timezone: 'UTC',
+          minutes: minutesSchedule,
+          hours: [-1],
+          mdays: [-1],
+          months: [-1],
+          wdays: [-1],
+        },
+      };
+
+      if (cronSecret) {
+        jobPayload.extendedData = {
+          headers: {
+            Authorization: `Bearer ${cronSecret}`,
+          },
+        };
+      }
+
+      try {
+        const upstream = await fetch('https://api.cron-job.org/jobs', {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ job: jobPayload }),
+        });
+
+        if (!upstream.ok) {
+          res.status(502).json({
+            error: `cron-job.org rechazó el registro (${upstream.status}). Verifica tu clave API.`,
+          });
+          return;
+        }
+        const created = (await upstream.json()) as { jobId?: number };
+        res.status(201).json({
+          created: true,
+          jobId: created.jobId,
+          monitoredUrl: jobPayload.url,
+          intervalMinutes: safeInterval,
+        });
+      } catch {
+        res.status(502).json({ error: 'No se pudo conectar con cron-job.org.' });
+      }
+    }
+  );
+
+  // --- Admin Student Management ---
+  app.get(
+    '/api/students',
+    requireAuth,
+    requireAdmin,
+    async (_req: AuthenticatedRequest, res: Response) => {
+      const store = await loadStore();
+      const envCodeConfigured = getEnvAccessCode().length > 0;
+      res.json({
+        envCodeConfigured,
+        students: store.users.map((u) => ({
+          id: u.id,
+          username: u.username,
+          displayName: u.displayName,
+          role: u.role,
+          createdAt: u.createdAt,
+        })),
+      });
+    }
+  );
+
+  app.post(
+    '/api/students',
+    requireAuth,
+    requireAdmin,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const store = await loadStore();
+      const body = req.body as Record<string, unknown>;
+      const rawUsername = typeof body.username === 'string' ? body.username : '';
+      const password = typeof body.password === 'string' ? body.password : '';
+      const displayName =
+        typeof body.displayName === 'string' ? body.displayName.trim().slice(0, 80) : '';
+      const username = normalizeUsername(rawUsername);
+
+      if (!isValidUsernameFormat(username)) {
+        res.status(400).json({
+          error:
+            'Usuario inválido (3–40 caracteres: letras minúsculas, números, punto, guion o guion bajo).',
+        });
+        return;
+      }
+      if (displayName.length < 2) {
+        res.status(400).json({ error: 'Ingresa el nombre del alumno.' });
+        return;
+      }
+      if (password.length < 6 || password.length > 100) {
+        res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres.' });
+        return;
+      }
+      if (store.users.some((u) => u.username === username)) {
+        res.status(409).json({ error: 'Ese usuario ya existe.' });
+        return;
+      }
+
+      const newStudent: StoredStudentAccount = {
+        id: `std-${crypto.randomBytes(6).toString('hex')}`,
+        username,
+        displayName,
+        role: 'student',
+        passwordHash: hashSecret(password),
+        createdAt: new Date().toISOString(),
+      };
+      store.users.push(newStudent);
+      await saveStore(store);
+
+      res.status(201).json({
+        student: {
+          id: newStudent.id,
+          username: newStudent.username,
+          displayName: newStudent.displayName,
+          role: newStudent.role,
+          createdAt: newStudent.createdAt,
+        },
+      });
+    }
+  );
 
   app.delete(
     '/api/students/:id',
     requireAuth,
     requireAdmin,
-    (req: AuthenticatedRequest, res: Response) => {
+    async (req: AuthenticatedRequest, res: Response) => {
       const targetId = req.params.id;
       if (req.sessionUser?.id === targetId) {
         res.status(400).json({ error: 'No puedes eliminar tu propia cuenta de administrador.' });
         return;
       }
-      const store = loadStore();
+      const store = await loadStore();
       const idx = store.users.findIndex((u) => u.id === targetId);
       if (idx === -1) {
         res.status(404).json({ error: 'Alumno no encontrado.' });
@@ -542,7 +831,7 @@ async function startServer() {
         return;
       }
       store.users.splice(idx, 1);
-      saveStore(store);
+      await saveStore(store);
       res.json({ deleted: true });
     }
   );
@@ -551,7 +840,7 @@ async function startServer() {
     '/api/auth/access-code',
     requireAuth,
     requireAdmin,
-    (req: AuthenticatedRequest, res: Response) => {
+    async (req: AuthenticatedRequest, res: Response) => {
       if (getEnvAccessCode().length > 0) {
         res.status(400).json({
           error:
@@ -567,16 +856,16 @@ async function startServer() {
         });
         return;
       }
-      const store = loadStore();
+      const store = await loadStore();
       store.accessCodeHash = hashSecret(accessCode);
-      saveStore(store);
+      await saveStore(store);
       res.json({ updated: true });
     }
   );
 
-  // --- Server-Side Exam Attempts (for Code/Credentials Students) ---
-  app.get('/api/attempts', requireAuth, (req: AuthenticatedRequest, res: Response) => {
-    const store = loadStore();
+  // --- Server-Side Exam Attempts ---
+  app.get('/api/attempts', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    const store = await loadStore();
     const studentId = req.sessionUser!.id;
     const list = store.attempts
       .filter((a) => a.studentId === studentId)
@@ -585,8 +874,8 @@ async function startServer() {
     res.json({ attempts: list });
   });
 
-  app.post('/api/attempts', requireAuth, (req: AuthenticatedRequest, res: Response) => {
-    const store = loadStore();
+  app.post('/api/attempts', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    const store = await loadStore();
     const studentId = req.sessionUser!.id;
     const body = req.body as Record<string, unknown>;
 
@@ -645,24 +934,28 @@ async function startServer() {
     if (store.attempts.length > 500) {
       store.attempts = store.attempts.slice(0, 500);
     }
-    saveStore(store);
+    await saveStore(store);
     res.status(201).json({ attempt: sanitized });
   });
 
-  app.delete('/api/attempts/:id', requireAuth, (req: AuthenticatedRequest, res: Response) => {
-    const store = loadStore();
-    const studentId = req.sessionUser!.id;
-    const idx = store.attempts.findIndex(
-      (a) => a.id === req.params.id && a.studentId === studentId
-    );
-    if (idx === -1) {
-      res.status(404).json({ error: 'Intento no encontrado.' });
-      return;
+  app.delete(
+    '/api/attempts/:id',
+    requireAuth,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const store = await loadStore();
+      const studentId = req.sessionUser!.id;
+      const idx = store.attempts.findIndex(
+        (a) => a.id === req.params.id && a.studentId === studentId
+      );
+      if (idx === -1) {
+        res.status(404).json({ error: 'Intento no encontrado.' });
+        return;
+      }
+      store.attempts.splice(idx, 1);
+      await saveStore(store);
+      res.json({ deleted: true });
     }
-    store.attempts.splice(idx, 1);
-    saveStore(store);
-    res.json({ deleted: true });
-  });
+  );
 
   // --- Vite / Static Frontend Serving ---
   if (process.env.NODE_ENV !== 'production') {

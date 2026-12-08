@@ -164,3 +164,48 @@ export async function deleteServerAttempt(token: string, attemptId: string): Pro
   });
   await parseJsonResponse(res);
 }
+
+export interface IntegrationStatus {
+  storageMode: 'upstash-redis' | 'ephemeral-local';
+  cronKeyConfigured: boolean;
+  cronSecretConfigured: boolean;
+  healthUrl: string;
+}
+
+export interface CronJobItem {
+  jobId: number;
+  title: string;
+  url: string;
+  enabled: boolean;
+  lastStatus: number;
+}
+
+export async function fetchIntegrationStatus(token: string): Promise<IntegrationStatus> {
+  const res = await fetch('/api/integrations/status', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return parseJsonResponse<IntegrationStatus>(res);
+}
+
+export async function fetchCronJobs(token: string): Promise<{ jobs: CronJobItem[] }> {
+  const res = await fetch('/api/integrations/cronjob/jobs', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return parseJsonResponse<{ jobs: CronJobItem[] }>(res);
+}
+
+export async function registerCronJobMonitor(
+  token: string,
+  intervalMinutes: number
+): Promise<{ created: boolean; jobId?: number; monitoredUrl: string; intervalMinutes: number }> {
+  const res = await fetch('/api/integrations/cronjob/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ intervalMinutes }),
+  });
+  return parseJsonResponse(res);
+}
+
