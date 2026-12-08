@@ -71,44 +71,18 @@ export function CatalogView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-[#0B172A] border border-slate-800/70 min-h-[380px] sm:min-h-[420px] lg:min-h-[450px] flex items-center">
-        {/* Right-aligned Photo Layer with Exact Aspect Masking */}
-        {!heroImageError && (
-          <div
-            aria-hidden="true"
-            className="hidden md:block absolute inset-y-0 right-0 h-full aspect-[1365/768] pointer-events-none select-none"
-          >
-            <img
-              src="/assets/aistudio/Gemini_Generated_Image_g1qrvvg1qrvvg1qr_5ae6d0f2.jpeg"
-              alt=""
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImageError(true)}
-              className="w-full h-full object-cover object-center"
-            />
-            {/* Seamless left fade covering source text region */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B172A] from-[37%] via-[#0B172A]/85 via-[44%] to-transparent to-[58%]" />
-            {/* Upper-left soft shield over headline region above the laptop */}
-            <div className="absolute top-0 left-0 right-0 h-[48%] bg-gradient-to-r from-[#0B172A] from-[43%] via-[#0B172A]/75 via-[49%] to-transparent to-[56%]" />
-          </div>
-        )}
-
-        {/* Extra tablet contrast fade so foreground text stays crisp on md viewports */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block lg:hidden absolute inset-0 bg-gradient-to-r from-[#0B172A] from-45% via-[#0B172A]/80 via-65% to-transparent pointer-events-none"
-        />
-
-        {/* Foreground Interactive Content */}
-        <div className="relative z-10 w-full max-w-2xl p-7 sm:p-10 lg:p-12 space-y-6">
+      {/* Hero Banner — Precise 50/50 Center Split */}
+      <section className="grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden bg-[#0B172A] border border-slate-800/70">
+        {/* Left 50%: Editorial Content & Actions */}
+        <div className="p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-6">
           <div className="space-y-3">
             <p className="text-xs font-medium text-amber-200/95 tracking-wide">
               Preparación Docente · Nombramiento y Contrato
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.1] text-balance">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold tracking-tight text-white leading-[1.1] text-balance">
               Simuladores de examen docente
             </h1>
-            <p className="text-base sm:text-xl font-medium text-slate-200 leading-snug">
+            <p className="text-base sm:text-lg font-medium text-slate-200 leading-snug">
               Con casuística y retroalimentación
             </p>
           </div>
@@ -145,6 +119,24 @@ export function CatalogView({
               <span>Revisar mis intentos</span>
             </button>
           </div>
+        </div>
+
+        {/* Right 50%: Clean Photo Panel with Exact Center Division */}
+        <div className="relative min-h-[260px] sm:min-h-[300px] md:min-h-[440px] lg:min-h-[460px] overflow-hidden border-t md:border-t-0 md:border-l border-amber-300/30 bg-slate-900">
+          {!heroImageError ? (
+            <img
+              src="/assets/aistudio/Gemini_Generated_Image_g1qrvvg1qrvvg1qr_5ae6d0f2.jpeg"
+              alt="Docente preparando examen en laptop y cuaderno de apuntes"
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImageError(true)}
+              className="absolute top-0 right-0 h-full w-[176%] max-w-none object-cover object-[100%_52%]"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-slate-300">
+              <BookOpen className="w-10 h-10 text-amber-300 mb-3" />
+              <p className="text-sm font-medium">Banco de Cuadernillos Docentes</p>
+            </div>
+          )}
         </div>
       </section>
 
