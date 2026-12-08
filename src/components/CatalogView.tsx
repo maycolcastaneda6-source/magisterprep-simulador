@@ -105,14 +105,14 @@ export function CatalogView({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px]">
+        <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video lg:aspect-auto lg:min-h-[280px]">
           {!heroImageError ? (
             <img
-              src="/assets/aistudio/Gemini_Generated_Image_j4bx78j4bx78j4bx_c0a7f15b.jpeg"
-              alt="Docentes colaborando con laptop y cuadernos en sala de estudio"
+              src="/assets/aistudio/Espacio_de_estudio_con_quiz_en_l_nea_c5d67109.png"
+              alt="Espacio de estudio con laptop mostrando simulador de preguntas A, B, C y D junto a cuaderno de apuntes"
               referrerPolicy="no-referrer"
               onError={() => setHeroImageError(true)}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-center"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-100 to-slate-200">
