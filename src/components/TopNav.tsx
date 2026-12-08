@@ -23,11 +23,18 @@ export function TopNav({
   onOpenStudentsModal,
   onSignOut,
 }: TopNavProps) {
-  const navItems: { id: AppSection; label: string }[] = [
-    { id: 'catalog', label: 'Catálogo' },
-    { id: 'history', label: 'Mi Historial' },
-    { id: 'schema', label: 'Esquema JSON' },
-  ];
+  const isAdmin = studentUser?.role === 'admin';
+
+  const navItems: { id: AppSection; label: string }[] = isAdmin
+    ? [
+        { id: 'catalog', label: 'Catálogo' },
+        { id: 'history', label: 'Mi Historial' },
+        { id: 'schema', label: 'Esquema JSON' },
+      ]
+    : [
+        { id: 'catalog', label: 'Catálogo' },
+        { id: 'history', label: 'Mi Historial' },
+      ];
 
   const displayName =
     studentUser?.displayName?.split(' ')[0] ||

@@ -250,6 +250,7 @@ export default function App() {
   };
 
   const isValidated = Boolean(firebaseUser || (studentToken && studentUser));
+  const isAdmin = studentUser?.role === 'admin';
 
   if (!authReady) {
     return (
@@ -290,23 +291,26 @@ export default function App() {
   }
 
   const activeNavSection: AppSection =
-    screen.type === 'section' ? screen.section : 'catalog';
+    screen.type === 'section'
+      ? screen.section === 'schema' && !isAdmin
+        ? 'catalog'
+        : screen.section
+      : 'catalog';
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <TopNav
         activeSection={activeNavSection}
         onNavigate={(section) => {
-          setScreen({ type: 'section', section });
+          const safeSection = section === 'schema' && !isAdmin ? 'catalog' : section;
+          setScreen({ type: 'section', section: safeSection });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         firebaseUser={firebaseUser}
         studentUser={studentUser}
         authLoading={authLoading}
         onOpenStudentsModal={
-          studentUser?.role === 'admin' && studentToken
-            ? () => setShowStudentsModal(true)
-            : undefined
+          isAdmin && studentToken ? () => setShowStudentsModal(true) : undefined
         }
         onSignOut={handleSignOut}
       />
@@ -356,12 +360,19 @@ export default function App() {
             onDeleteAttempt={handleDeleteAttempt}
             onGoCatalog={() => setScreen({ type: 'section', section: 'catalog' })}
           />
-        ) : (
+        ) : screen.section === 'schema' && isAdmin ? (
           <SchemaArchitectureView
             customCuadernillos={customCuadernillos}
             onImportCuadernillo={handleImportCuadernillo}
             onDeleteCustomCuadernillo={handleDeleteCustomCuadernillo}
             onStartCuadernillo={(c) => setPendingStartCuadernillo(c)}
+          />
+        ) : (
+          <CatalogView
+            cuadernillos={allCuadernillos}
+            attempts={attempts}
+            onSelectCuadernillo={(c) => setPendingStartCuadernillo(c)}
+            onOpenHistory={() => setScreen({ type: 'section', section: 'history' })}
           />
         )}
       </main>
@@ -369,7 +380,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>MagisterPrep · Simuladores de evaluación docente para nombramiento y contrato</p>
-          <p>Banco modular en JSON · Acceso validado para alumnos</p>
+          <p>Acceso validado · Modo Simulacro y Modo Práctica</p>
         </div>
       </footer>
 
@@ -379,7 +390,7 @@ export default function App() {
         onStart={handleStartExam}
       />
 
-      {studentToken && studentUser?.role === 'admin' && (
+      {isAdmin && studentToken && (
         <StudentManagementModal
           open={showStudentsModal}
           token={studentToken}

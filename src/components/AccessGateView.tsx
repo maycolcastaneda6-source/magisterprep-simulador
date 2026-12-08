@@ -206,7 +206,7 @@ export function AccessGateView({
                   </div>
                 )}
 
-                <form onSubmit={handleBootstrap} className="space-y-4">
+                <form onSubmit={handleBootstrap} autoComplete="off" className="space-y-4">
                   <div>
                     <label
                       htmlFor="boot-access-code"
@@ -220,9 +220,10 @@ export function AccessGateView({
                       required
                       minLength={4}
                       maxLength={40}
+                      autoComplete="off"
                       value={bootAccessCode}
                       onChange={(e) => setBootAccessCode(e.target.value)}
-                      placeholder="Ej. DOCENTE2025"
+                      placeholder="Ingresa un código de acceso"
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                     />
                     <p className="text-xs text-slate-500 mt-1">
@@ -244,9 +245,10 @@ export function AccessGateView({
                         required
                         minLength={2}
                         maxLength={80}
+                        autoComplete="off"
                         value={bootDisplayName}
                         onChange={(e) => setBootDisplayName(e.target.value)}
-                        placeholder="Prof. María López"
+                        placeholder="Nombre completo"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                       />
                     </div>
@@ -263,9 +265,10 @@ export function AccessGateView({
                         required
                         minLength={3}
                         maxLength={40}
+                        autoComplete="off"
                         value={bootUsername}
                         onChange={(e) => setBootUsername(e.target.value)}
-                        placeholder="admin.docente"
+                        placeholder="Nombre de usuario"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                       />
                     </div>
@@ -285,6 +288,7 @@ export function AccessGateView({
                         required
                         minLength={6}
                         maxLength={100}
+                        autoComplete="new-password"
                         value={bootPassword}
                         onChange={(e) => setBootPassword(e.target.value)}
                         placeholder="Crea una contraseña segura"
@@ -330,6 +334,13 @@ export function AccessGateView({
                     onClick={() => {
                       setActiveTab('code');
                       setErrorMsg(null);
+                      setShowPassword(false);
+                      setUsername('');
+                      setPassword('');
+                      setRegAccessCode('');
+                      setRegDisplayName('');
+                      setRegUsername('');
+                      setRegPassword('');
                     }}
                     className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                       activeTab === 'code'
@@ -345,6 +356,13 @@ export function AccessGateView({
                     onClick={() => {
                       setActiveTab('credentials');
                       setErrorMsg(null);
+                      setShowPassword(false);
+                      setStudentName('');
+                      setAccessCode('');
+                      setRegAccessCode('');
+                      setRegDisplayName('');
+                      setRegUsername('');
+                      setRegPassword('');
                     }}
                     className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                       activeTab === 'credentials'
@@ -360,6 +378,11 @@ export function AccessGateView({
                     onClick={() => {
                       setActiveTab('register');
                       setErrorMsg(null);
+                      setShowPassword(false);
+                      setStudentName('');
+                      setAccessCode('');
+                      setUsername('');
+                      setPassword('');
                     }}
                     className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                       activeTab === 'register'
@@ -382,7 +405,7 @@ export function AccessGateView({
                 )}
 
                 {activeTab === 'code' && (
-                  <form onSubmit={handleCodeLogin} className="space-y-4">
+                  <form onSubmit={handleCodeLogin} autoComplete="off" className="space-y-4">
                     <div>
                       <label
                         htmlFor="student-name"
@@ -396,9 +419,10 @@ export function AccessGateView({
                         required
                         minLength={2}
                         maxLength={80}
+                        autoComplete="off"
                         value={studentName}
                         onChange={(e) => setStudentName(e.target.value)}
-                        placeholder="Ej. Carlos Mendoza"
+                        placeholder="Ingresa tu nombre completo"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                       />
                     </div>
@@ -413,6 +437,7 @@ export function AccessGateView({
                         id="access-code-input"
                         type={showPassword ? 'text' : 'password'}
                         required
+                        autoComplete="new-password"
                         value={accessCode}
                         onChange={(e) => setAccessCode(e.target.value)}
                         placeholder="Ingresa el código de alumno o docente"
@@ -432,7 +457,7 @@ export function AccessGateView({
                 )}
 
                 {activeTab === 'credentials' && (
-                  <form onSubmit={handleCredentialsLogin} className="space-y-4">
+                  <form onSubmit={handleCredentialsLogin} autoComplete="off" className="space-y-4">
                     <div>
                       <label
                         htmlFor="login-username"
@@ -444,7 +469,7 @@ export function AccessGateView({
                         id="login-username"
                         type="text"
                         required
-                        autoComplete="username"
+                        autoComplete="off"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="Tu nombre de usuario"
@@ -464,7 +489,7 @@ export function AccessGateView({
                           id="login-password"
                           type={showPassword ? 'text' : 'password'}
                           required
-                          autoComplete="current-password"
+                          autoComplete="new-password"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="Tu contraseña"
@@ -493,7 +518,7 @@ export function AccessGateView({
                 )}
 
                 {activeTab === 'register' && (
-                  <form onSubmit={handleRegisterStudent} className="space-y-4">
+                  <form onSubmit={handleRegisterStudent} autoComplete="off" className="space-y-4">
                     <div>
                       <label
                         htmlFor="reg-access-code"
@@ -503,8 +528,9 @@ export function AccessGateView({
                       </label>
                       <input
                         id="reg-access-code"
-                        type="text"
+                        type="password"
                         required
+                        autoComplete="new-password"
                         value={regAccessCode}
                         onChange={(e) => setRegAccessCode(e.target.value)}
                         placeholder="Código entregado por tu docente"
@@ -526,9 +552,10 @@ export function AccessGateView({
                           required
                           minLength={2}
                           maxLength={80}
+                          autoComplete="off"
                           value={regDisplayName}
                           onChange={(e) => setRegDisplayName(e.target.value)}
-                          placeholder="Ej. Elena Quispe"
+                          placeholder="Nombre completo"
                           className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                         />
                       </div>
@@ -546,9 +573,10 @@ export function AccessGateView({
                           required
                           minLength={3}
                           maxLength={40}
+                          autoComplete="off"
                           value={regUsername}
                           onChange={(e) => setRegUsername(e.target.value)}
-                          placeholder="elena.quispe"
+                          placeholder="Nombre de usuario"
                           className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                         />
                       </div>
@@ -567,6 +595,7 @@ export function AccessGateView({
                         required
                         minLength={6}
                         maxLength={100}
+                        autoComplete="new-password"
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
                         placeholder="Crea tu contraseña"

@@ -55,7 +55,19 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   useEffect(() => {
-    if (!open || !token) return;
+    setActiveTab('students');
+    setSuccessMsg(null);
+    if (!open || !token) {
+      setDisplayName('');
+      setUsername('');
+      setPassword('');
+      setNewAccessCode('');
+      return;
+    }
+    setDisplayName('');
+    setUsername('');
+    setPassword('');
+    setNewAccessCode('');
     setLoading(true);
     setErrorMsg(null);
     Promise.all([fetchManagedStudents(token), fetchIntegrationStatus(token)])
@@ -226,7 +238,7 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
         {activeTab === 'students' ? (
           <div className="space-y-6">
             {/* Update Access Code */}
-            <form onSubmit={handleUpdateCode} className="space-y-3 border-b border-slate-200 pb-6">
+            <form onSubmit={handleUpdateCode} autoComplete="off" className="space-y-3 border-b border-slate-200 pb-6">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <KeyRound className="w-4 h-4 text-blue-700" />
                 <span>Código institucional de grupo</span>
@@ -244,12 +256,13 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
                   .
                 </p>
               ) : (
-                <div className="flex flex-col sm:flex-row gap-2.5">
+              <div className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="text"
                     minLength={4}
                     maxLength={40}
                     required
+                    autoComplete="off"
                     value={newAccessCode}
                     onChange={(e) => setNewAccessCode(e.target.value)}
                     placeholder="Nuevo código de acceso (mín. 4 caracteres)"
@@ -266,7 +279,7 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
             </form>
 
             {/* Create Student */}
-            <form onSubmit={handleCreateStudent} className="space-y-3 border-b border-slate-200 pb-6">
+            <form onSubmit={handleCreateStudent} autoComplete="off" className="space-y-3 border-b border-slate-200 pb-6">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <UserPlus className="w-4 h-4 text-blue-700" />
                 <span>Registrar nuevo alumno</span>
@@ -277,6 +290,7 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
                   required
                   minLength={2}
                   maxLength={80}
+                  autoComplete="off"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Nombre completo"
@@ -287,9 +301,10 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
                   required
                   minLength={3}
                   maxLength={40}
+                  autoComplete="off"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Usuario (ej. juan.perez)"
+                  placeholder="Usuario"
                   className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600"
                 />
                 <input
@@ -297,6 +312,7 @@ export function StudentManagementModal({ open, token, onClose }: StudentManageme
                   required
                   minLength={6}
                   maxLength={100}
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Contraseña (mín. 6)"
