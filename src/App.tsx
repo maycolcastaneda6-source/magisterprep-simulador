@@ -379,7 +379,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>MagisterPrep · Simuladores de evaluación docente para nombramiento y contrato</p>
+          <p>ProSkill Academy · Simuladores de evaluación docente para nombramiento y contrato</p>
           <p>Acceso validado · Modo Simulacro y Modo Práctica</p>
         </div>
       </footer>

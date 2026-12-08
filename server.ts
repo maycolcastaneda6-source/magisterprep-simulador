@@ -706,7 +706,7 @@ async function startServer() {
       const jobPayload: Record<string, unknown> = {
         url: cronSecret ? targetUrl.replace(/\/api\/health$/, '/api/cron/ping') : targetUrl,
         enabled: true,
-        title: `MagisterPrep Keep-Alive (${safeInterval} min)`,
+        title: `ProSkill Academy Keep-Alive (${safeInterval} min)`,
         requestMethod: 0,
         schedule: {
           timezone: 'UTC',
@@ -1001,7 +1001,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`MagisterPrep server running on http://0.0.0.0:${PORT}`);
+    console.log(`ProSkill Academy server running on http://0.0.0.0:${PORT}`);
   });
 }
 

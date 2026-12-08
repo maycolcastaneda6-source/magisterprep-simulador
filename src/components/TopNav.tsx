@@ -1,6 +1,7 @@
 import type { User } from 'firebase/auth';
 import { LogOut } from 'lucide-react';
 import type { StudentSessionUser } from '../services/studentAuthClient';
+import { BrandMark } from './BrandMark';
 
 export type AppSection = 'catalog' | 'history' | 'schema';
 
@@ -48,9 +49,9 @@ export function TopNav({
         <button
           type="button"
           onClick={() => onNavigate('catalog')}
-          className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 rounded"
+          className="whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 rounded-lg py-1"
         >
-          MagisterPrep
+          <BrandMark size="sm" />
         </button>
 
         {/* Zone 2: Concise Single-Line Navigation Links */}

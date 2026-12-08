@@ -8,6 +8,7 @@ import {
   type AuthGateStatus,
   type StudentSessionUser,
 } from '../services/studentAuthClient';
+import { BrandMark } from './BrandMark';
 
 interface AccessGateViewProps {
   status: AuthGateStatus | null;
@@ -129,11 +130,9 @@ export function AccessGateView({
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl w-full mx-auto">
         {/* Top Wordmark */}
-        <div className="mb-8 flex items-center justify-between">
-          <span className="text-2xl font-bold tracking-tight text-slate-900 font-display">
-            MagisterPrep
-          </span>
-          <span className="text-xs text-slate-500">
+        <div className="mb-8 flex items-center justify-between gap-4">
+          <BrandMark size="lg" />
+          <span className="text-xs text-slate-500 text-right">
             Acceso validado para estudiantes y docentes
           </span>
         </div>
