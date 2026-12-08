@@ -1,0 +1,182 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExamAttempt(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'cuadernilloId', 'cuadernilloTitulo', 'anio',
+          'bloque', 'especialidad', 'modo', 'puntajeObtenido',
+          'puntajeTotal', 'totalPreguntas', 'correctas', 'incorrectas',
+          'omitidas', 'porcentajeAcierto', 'tiempoUtilizadoSegundos',
+          'duracionTotalSegundos', 'respuestasUsuario', 'marcadas',
+          'completadoEnISO', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'cuadernilloId', 'cuadernilloTitulo', 'anio',
+          'bloque', 'especialidad', 'modo', 'puntajeObtenido',
+          'puntajeTotal', 'totalPreguntas', 'correctas', 'incorrectas',
+          'omitidas', 'porcentajeAcierto', 'tiempoUtilizadoSegundos',
+          'duracionTotalSegundos', 'respuestasUsuario', 'marcadas',
+          'completadoEnISO', 'createdAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidId(data.userId)
+        && data.cuadernilloId is string
+        && isValidId(data.cuadernilloId)
+        && data.cuadernilloTitulo is string
+        && data.cuadernilloTitulo.size() >= 1
+        && data.cuadernilloTitulo.size() <= 200
+        && data.anio is int
+        && data.anio >= 2000
+        && data.anio <= 2100
+        && data.bloque is string
+        && data.bloque.size() >= 1
+        && data.bloque.size() <= 120
+        && data.especialidad is string
+        && data.especialidad.size() >= 1
+        && data.especialidad.size() <= 120
+        && data.modo is string
+        && (data.modo == 'simulacro' || data.modo == 'practica')
+        && data.puntajeObtenido is number
+        && data.puntajeObtenido >= 0
+        && data.puntajeObtenido <= 1000
+        && data.puntajeTotal is number
+        && data.puntajeTotal > 0
+        && data.puntajeTotal <= 1000
+        && data.totalPreguntas is int
+        && data.totalPreguntas > 0
+        && data.totalPreguntas <= 200
+        && data.correctas is int
+        && data.correctas >= 0
+        && data.correctas <= data.totalPreguntas
+        && data.incorrectas is int
+        && data.incorrectas >= 0
+        && data.incorrectas <= data.totalPreguntas
+        && data.omitidas is int
+        && data.omitidas >= 0
+        && data.omitidas <= data.totalPreguntas
+        && (data.correctas + data.incorrectas + data.omitidas) == data.totalPreguntas
+        && data.porcentajeAcierto is number
+        && data.porcentajeAcierto >= 0
+        && data.porcentajeAcierto <= 100
+        && data.tiempoUtilizadoSegundos is int
+        && data.tiempoUtilizadoSegundos >= 0
+        && data.tiempoUtilizadoSegundos <= 86400
+        && data.duracionTotalSegundos is int
+        && data.duracionTotalSegundos > 0
+        && data.duracionTotalSegundos <= 86400
+        && data.respuestasUsuario is map
+        && data.respuestasUsuario.size() <= 200
+        && data.marcadas is list
+        && data.marcadas.size() <= 200
+        && (data.marcadas.size() == 0 || data.marcadas[0] is string)
+        && data.completadoEnISO is string
+        && data.completadoEnISO.size() >= 10
+        && data.completadoEnISO.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} (PII Isolated to Owner) ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt']);
+
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/attempts/{attemptId} ---
+      match /attempts/{attemptId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && existing().userId == request.auth.uid
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow list: if isOwner(userId)
+          && isValidId(userId)
+          && existing().userId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isOwner(userId)
+          && isValidId(attemptId)
+          && isValidId(userId)
+          && isValidExamAttempt(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isVerified()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && existing().userId == request.auth.uid;
+      }
+    }
+  }
+}

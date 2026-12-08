@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2022-bloque-comun",
+  "titulo": "Nombramiento Docente 2022 · Bloque Común",
+  "descripcion": "Banco de reactivos sobre evaluación formativa, planificación curricular inversa, razonamiento lógico y comprensión de textos académicos.",
+  "anio": 2022,
+  "proceso": "Nombramiento",
+  "especialidad": "Todas las especialidades",
+  "nivel": "Todos los niveles",
+  "bloque": "Bloque Común",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "n22-bc-01",
+      "numero": 1,
+      "area": "Planificación Curricular",
+      "enunciado": "Un docente va a planificar su unidad didáctica bajo el enfoque por competencias. ¿Cuál es la secuencia lógica más coherente desde el diseño inverso?",
+      "opciones": {
+        "A": "Elegir primero las dinámicas divertidas, luego buscar qué tema encaja y finalmente improvisar una prueba.",
+        "B": "Determinar primero los propósitos de aprendizaje y criterios de evaluación (evidencia esperada), y luego diseñar las actividades y situaciones significativas.",
+        "C": "Copiar el índice del libro de texto en orden cronológico y asignar exámenes semanales.",
+        "D": "Priorizar los contenidos teóricos más extensos antes de definir qué competencias se evaluarán."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La planificación inversa (Wiggins y McTighe / CNEB) parte de identificar los resultados y evidencias de aprendizaje deseados (propósitos y criterios) para luego diseñar experiencias que aseguren alcanzarlos."
+    },
+    {
+      "id": "n22-bc-02",
+      "numero": 2,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "Durante una actividad en equipo, un estudiante comete un error recurrente al interpretar un gráfico estadístico. El docente decide no darle la respuesta correcta, sino preguntarle: «¿Qué representa el eje horizontal según el título del gráfico? ¿Coincide eso con el dato que acabas de leer?». ¿Qué concepto vygotskiano ilustra esta mediación?",
+      "opciones": {
+        "A": "El aprendizaje por ensayo y error sin orientación adulta.",
+        "B": "El andamiaje dentro de la Zona de Desarrollo Próximo (ZDP).",
+        "C": "La maduración biológica independiente de la interacción social.",
+        "D": "El refuerzo negativo ante respuestas imprecisas."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Vygotsky define la ZDP como la distancia entre lo que el estudiante hace solo y lo que logra con guía. Las preguntas orientadoras constituyen un andamiaje temporal que se retira gradualmente conforme gana autonomía."
+    },
+    {
+      "id": "n22-bc-03",
+      "numero": 3,
+      "area": "Comprensión Lectora",
+      "enunciado": "Lea el siguiente texto: «Aunque durante décadas se asoció la inteligencia casi exclusivamente con el cálculo lógico y la memoria verbal, las investigaciones contemporáneas sobre neuroplasticidad demuestran que las funciones ejecutivas —como la flexibilidad cognitiva y el control inhibitorio— se entrenan mediante desafíos variados y retroalimentación oportuna». ¿Qué se infiere válidamente del texto?",
+      "opciones": {
+        "A": "La memoria verbal ha perdido toda utilidad en la escuela actual.",
+        "B": "Las capacidades cognitivas vinculadas a las funciones ejecutivas no son estáticas y pueden fortalecerse pedagógicamente.",
+        "C": "Solo los estudiantes con alta memoria logran flexibilidad cognitiva.",
+        "D": "La neuroplasticidad ocurre únicamente en la primera infancia."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Al señalar que las funciones ejecutivas 'se entrenan mediante desafíos variados y retroalimentación oportuna', el texto permite inferir que dichas capacidades son maleables mediante la intervención pedagógica."
+    },
+    {
+      "id": "n22-bc-04",
+      "numero": 4,
+      "area": "Razonamiento Lógico",
+      "enunciado": "En una biblioteca escolar hay tres estantes con libros de Pedagogía, Historia y Matemática. En la puerta de cada estante hay una etiqueta, pero todas las etiquetas están colocadas en el estante equivocado. Si abres únicamente el estante que tiene la etiqueta «Matemática» y sacas un libro de «Pedagogía», ¿qué contiene el estante etiquetado como «Historia»?",
+      "opciones": {
+        "A": "Libros de Pedagogía.",
+        "B": "Libros de Historia.",
+        "C": "Libros de Matemática.",
+        "D": "No se puede determinar con un solo intento."
+      },
+      "respuestaCorrecta": "C",
+      "retroalimentacion": "Si todas las etiquetas están mal: en el estante etiquetado 'Matemática' hay 'Pedagogía'. Quedan 'Historia' y 'Matemática' para los estantes etiquetados 'Pedagogía' e 'Historia'. Como el estante etiquetado 'Historia' no puede contener 'Historia', necesariamente contiene 'Matemática' (y el etiquetado 'Pedagogía' contiene 'Historia')."
+    },
+    {
+      "id": "n22-bc-05",
+      "numero": 5,
+      "area": "Evaluación Formativa",
+      "enunciado": "¿Cuál es la función principal de compartir los criterios de evaluación (por ejemplo, una rúbrica comprensible) con los estudiantes al inicio de una experiencia de aprendizaje?",
+      "opciones": {
+        "A": "Facilitar al docente el cálculo rápido de promedios al finalizar el bimestre.",
+        "B": "Permitir que los estudiantes comprendan qué se espera de su desempeño y puedan monitorear su propio avance.",
+        "C": "Reducir el tiempo de retroalimentación verbal durante las sesiones.",
+        "D": "Evitar que los estudiantes realicen preguntas sobre la tarea."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Transparentar los criterios desde el inicio convierte la evaluación en una herramienta de aprendizaje: el estudiante conoce la meta de calidad y puede autoevaluarse y coevaluar con fundamento."
+    },
+    {
+      "id": "n22-bc-06",
+      "numero": 6,
+      "area": "Razonamiento Lógico",
+      "enunciado": "Un docente debe revisar 60 cuadernos. El lunes revisa 1/3 del total; el martes revisa 3/4 de lo que le quedaba por revisar. ¿Cuántos cuadernos le faltan revisar el miércoles?",
+      "opciones": {
+        "A": "10 cuadernos.",
+        "B": "15 cuadernos.",
+        "C": "20 cuadernos.",
+        "D": "30 cuadernos."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "El lunes revisa 1/3 de 60 = 20 cuadernos, quedando 40. El martes revisa 3/4 de 40 = 30 cuadernos. Para el miércoles quedan 40 - 30 = 10 cuadernos."
+    },
+    {
+      "id": "n22-bc-07",
+      "numero": 7,
+      "area": "Enfoques Transversales",
+      "enunciado": "En un aula multigrado rural, varios estudiantes hablan una lengua originaria en sus hogares y español como segunda lengua. Un docente incorpora saludos, relatos locales y saberes comunitarios en ambas lenguas dentro de sus sesiones. ¿Qué enfoque transversal del currículo está concretando principalmente?",
+      "opciones": {
+        "A": "Enfoque de competitividad mercantil.",
+        "B": "Enfoque intercultural.",
+        "C": "Enfoque exclusivamente tecnocrático.",
+        "D": "Enfoque de homogenización lingüística."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El enfoque intercultural valora las diversas identidades culturales y lingüísticas, promueve el diálogo de saberes en igualdad de dignidad y combate toda forma de discriminación."
+    },
+    {
+      "id": "n22-bc-08",
+      "numero": 8,
+      "area": "Comprensión Lectora",
+      "enunciado": "En un ensayo sobre lectura escolar, el autor sostiene: «Convertir cada lectura literaria en un cuestionario de veinte preguntas literales extingue el placer estético y reduce la obra a un pretexto burocrático». ¿Cuál es el tono predominante del autor en esta afirmación?",
+      "opciones": {
+        "A": "Indiferente y meramente estadístico.",
+        "B": "Crítico frente a las prácticas mecánicas de comprensión lectora.",
+        "C": "Elogioso hacia los cuestionarios extensos.",
+        "D": "Dubitativo sobre la existencia de libros literarios."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El uso de expresiones valorativas como 'extingue el placer estético' y 'pretexto burocrático' evidencia una postura claramente crítica frente a la escolarización mecánica de la literatura."
+    },
+    {
+      "id": "n22-bc-09",
+      "numero": 9,
+      "area": "Razonamiento Lógico",
+      "enunciado": "En una secuencia numérica de sesiones de estudio: 3, 7, 15, 31, 63, ... ¿Qué número continúa en la serie?",
+      "opciones": {
+        "A": "95",
+        "B": "125",
+        "C": "127",
+        "D": "129"
+      },
+      "respuestaCorrecta": "C",
+      "retroalimentacion": "Cada término se obtiene multiplicando el anterior por 2 y sumando 1 (o sumando potencias sucesivas de 2: +4, +8, +16, +32, +64). Por tanto: 63 × 2 + 1 = 127 (o 63 + 64 = 127)."
+    },
+    {
+      "id": "n22-bc-10",
+      "numero": 10,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "Un docente inicia la clase preguntando qué conocen sus estudiantes sobre los volcanes antes de leer un artículo científico. Uno de ellos dice que «los volcanes nacen cuando la tierra se enoja por dentro». ¿Cómo debe actuar el docente ante esta intervención?",
+      "opciones": {
+        "A": "Corregirlo en voz alta señalando que esa idea es infantil e incorrecta.",
+        "B": "Acoger la respuesta con respeto como saber previo, registrarla y proponer actividades que permitan contrastarla con explicaciones científicas.",
+        "C": "Ignorar el comentario y pedirle que lea el glosario al final del libro.",
+        "D": "Darle la razón para no afectar su autoestima durante todo el año."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Los saberes previos y concepciones alternativas nunca deben ridiculizarse; se recogen en un clima de respeto para luego generar conflicto cognitivo y construir el conocimiento científico."
+    }
+  ]
+}

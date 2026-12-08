@@ -1,0 +1,154 @@
+{
+  "id": "contrato-2021-primaria",
+  "titulo": "Contrato Docente 2021 · Educación Primaria",
+  "descripcion": "Casos prácticos de didáctica de la lectura, escritura, matemática manipulativa, ciudadanía y convivencia en aulas de Educación Primaria.",
+  "anio": 2021,
+  "proceso": "Contrato",
+  "especialidad": "Educación Primaria",
+  "nivel": "Primaria",
+  "bloque": "Educación Primaria",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "c21-pri-01",
+      "numero": 1,
+      "area": "Matemática en Primaria",
+      "enunciado": "En tercer grado, los estudiantes resuelven un problema de reparto equitativo: «Se tienen 36 semillas para repartir en 4 macetas con igual cantidad. ¿Cuántas van en cada maceta?». Un niño dibuja las 4 macetas y va dibujando una semilla en cada una por turnos hasta completar 36. ¿Qué valoración pedagógica corresponde a este procedimiento?",
+      "opciones": {
+        "A": "Es un procedimiento inválido porque no utilizó el algoritmo convencional de la división.",
+        "B": "Es una estrategia válida y significativa de reparto uno a uno que evidencia comprensión del sentido de la división.",
+        "C": "Debe ser corregido de inmediato para que memorice la tabla del 4.",
+        "D": "Demuestra que el estudiante aún no sabe contar hasta treinta y seis."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En el enfoque de resolución de problemas, se valoran las estrategias propias del estudiante (dibujos, conteo, restas sucesivas) como base conceptual sólida antes de formalizar los algoritmos simbólicos."
+    },
+    {
+      "id": "c21-pri-02",
+      "numero": 2,
+      "area": "Comunicación en Primaria",
+      "enunciado": "Una profesora de segundo grado quiere que sus estudiantes mejoren su expresión oral al exponer sobre animales de su región. ¿Qué actividad promueve mejor la competencia 'Se comunica oralmente'?",
+      "opciones": {
+        "A": "Pedirles que memoricen palabra por palabra una ficha enciclopédica y la reciten sin moverse.",
+        "B": "Organizar una feria breve donde expliquen con apoyo visual a compañeros de otro grado y respondan preguntas espontáneas del público.",
+        "C": "Evaluar únicamente la lectura en voz alta del cuaderno sin interacción con oyentes.",
+        "D": "Hacerlos copiar en silencio el resumen de la exposición de un compañero."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La oralidad auténtica requiere un propósito comunicativo real, adecuación a un auditorio concreto e interacción espontánea (escuchar y responder preguntas), no recitación mecánica."
+    },
+    {
+      "id": "c21-pri-03",
+      "numero": 3,
+      "area": "Ciencia y Tecnología",
+      "enunciado": "Los estudiantes de cuarto grado observan que un cubo de hielo dejado sobre la mesa se convierte en agua líquida tras veinte minutos. Uno afirma: «El hielo desapareció y apareció otra sustancia distinta llamada agua». ¿Qué concepto científico requiere construir mediante nuevas experiencias?",
+      "opciones": {
+        "A": "La conservación de la materia en los cambios de estado físico.",
+        "B": "La combustión química irreversible.",
+        "C": "La fotosíntesis de los organismos autótrofos.",
+        "D": "La gravedad terrestre sobre los gases."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "La fusión es un cambio físico reversible: la sustancia sigue siendo agua (H2O), solo cambia la organización de sus partículas entre el estado sólido y el líquido, conservando su masa."
+    },
+    {
+      "id": "c21-pri-04",
+      "numero": 4,
+      "area": "Personal Social",
+      "enunciado": "Dos estudiantes de quinto grado acuerdan compartir una mesa de trabajo, pero uno ocupa casi todo el espacio con sus materiales. Al conversar con ellos, el docente les pregunta cómo se sienten y qué regla de aula los ayudaría a trabajar cómodos. ¿Qué habilidad socioemocional está fortaleciendo?",
+      "opciones": {
+        "A": "La obediencia pasiva ante sanciones punitivas.",
+        "B": "La empatía y la comunicación asertiva para llegar a acuerdos mutuos.",
+        "C": "La competencia individualista por los recursos.",
+        "D": "La evasión del diálogo frente a desacuerdos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Expresar cómo se sienten sin agredir (asertividad), escuchar la perspectiva del otro (empatía) y proponer normas consensuadas fortalece la autorregulación y la convivencia escolar."
+    },
+    {
+      "id": "c21-pri-05",
+      "numero": 5,
+      "area": "Matemática en Primaria",
+      "enunciado": "Al trabajar patrones geométricos en primer grado, la docente presenta la secuencia: círculo rojo, cuadrado azul, círculo rojo, cuadrado azul, círculo rojo... y pregunta qué figura sigue y por qué. ¿Qué competencia matemática está desarrollando?",
+      "opciones": {
+        "A": "Resuelve problemas de gestión de datos e incertidumbre.",
+        "B": "Resuelve problemas de regularidad, equivalencia y cambio.",
+        "C": "Resuelve problemas de cantidad exclusivamente con dinero.",
+        "D": "Cálculo diferencial básico."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Identificar el núcleo de repetición de un patrón gráfico y predecir los términos siguientes constituye la base del pensamiento algebraico dentro de la competencia 'Resuelve problemas de regularidad, equivalencia y cambio'."
+    },
+    {
+      "id": "c21-pri-06",
+      "numero": 6,
+      "area": "Comunicación en Primaria",
+      "enunciado": "Un estudiante de tercer grado escribe un cuento sin usar puntos ni mayúsculas después de los párrafos, aunque su historia tiene inicio, nudo y desenlace claros. ¿Qué retroalimentación prioriza mejor su progreso?",
+      "opciones": {
+        "A": "Calificar el texto con nota desaprobatoria y pedirle que lo copie diez veces.",
+        "B": "Reconocer la coherencia y creatividad de su historia, y luego invitarlo a leer en voz alta para identificar dónde hacer pausas e incorporar puntos.",
+        "C": "Tachar todo el cuaderno con bolígrafo rojo señalando cada falta ortográfica.",
+        "D": "Escribir el cuento nuevamente por él sin comentarle los cambios."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La retroalimentación formativa valora primero los logros globales de coherencia narrativa y luego aborda los aspectos formales (puntuación) mediante una estrategia reflexiva como la lectura en voz alta."
+    },
+    {
+      "id": "c21-pri-07",
+      "numero": 7,
+      "area": "Personal Social",
+      "enunciado": "En sexto grado analizan fotografías antiguas de su localidad comparándolas con imágenes actuales para identificar qué elementos urbanos cambiaron y cuáles permanecen. ¿Qué capacidad histórica están desarrollando?",
+      "opciones": {
+        "A": "Elaboración de explicaciones sobre procesos de cambio y permanencia en el tiempo.",
+        "B": "Memorización de fechas de batallas europeas.",
+        "C": "Cálculo de coordenadas astronómicas.",
+        "D": "Clasificación taxonómica de flora local."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Comparar fuentes visuales de distintas épocas permite comprender el tiempo histórico a través de las nociones fundamentales de cambio y permanencia en su propia comunidad."
+    },
+    {
+      "id": "c21-pri-08",
+      "numero": 8,
+      "area": "Matemática en Primaria",
+      "enunciado": "En quinto grado, los estudiantes realizan una encuesta sobre las frutas preferidas de sus compañeros y construyen un gráfico de barras. ¿Qué pregunta del docente promueve la interpretación crítica más allá de la lectura literal del gráfico?",
+      "opciones": {
+        "A": "¿Cuántos estudiantes prefirieron la manzana?",
+        "B": "¿De qué color pintaron la barra del plátano?",
+        "C": "Si la escuela quiere ofrecer loncheras saludables la próxima semana, ¿qué dos frutas recomendarían comprar en mayor cantidad y qué datos del gráfico respaldan esa decisión?",
+        "D": "¿Cuántas líneas tiene el eje vertical?"
+      },
+      "respuestaCorrecta": "C",
+      "retroalimentacion": "Leer más allá de los datos (niveles de Curcio) implica usar la información estadística para tomar decisiones fundamentadas en un contexto real."
+    },
+    {
+      "id": "c21-pri-09",
+      "numero": 9,
+      "area": "Ciencia y Tecnología",
+      "enunciado": "Para comprender la función del sistema respiratorio, los estudiantes construyen un modelo con una botella plástica, globos y una membrana elástica inferior que simula el diafragma. ¿Qué aporta este recurso al aprendizaje?",
+      "opciones": {
+        "A": "Permite modelar el mecanismo de presión y volumen de la ventilación pulmonar de manera tangible.",
+        "B": "Reemplaza totalmente la necesidad de formular hipótesis.",
+        "C": "Demuestra que los pulmones están hechos de plástico resistente.",
+        "D": "Sirve solo como manualidad decorativa sin relación con la mecánica respiratoria."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "El uso de modelos físicos analógicos ayuda a los estudiantes de primaria a visualizar procesos internos no observables directamente, siempre que se reflexione sobre sus alcances y limitaciones respecto al órgano real."
+    },
+    {
+      "id": "c21-pri-10",
+      "numero": 10,
+      "area": "Inclusión Educativa",
+      "enunciado": "En un aula de cuarto grado se integra una estudiante con baja visión. ¿Qué ajuste razonable favorece su participación autónoma en las actividades de lectura?",
+      "opciones": {
+        "A": "Exonerarla de todas las actividades de comprensión lectora del año.",
+        "B": "Ubicarla en un espacio bien iluminado sin reflejos y brindarle textos con macrotipo de alto contraste o soporte auditivo.",
+        "C": "Pedir a sus compañeros que hagan las tareas por ella.",
+        "D": "Mantener exactamente la misma letra pequeña impresa en fotocopias borrosas."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Los ajustes razonables eliminan barreras de acceso sin reducir la exigencia cognitiva: macrotipo, alto contraste, iluminación adecuada y recursos auditivos garantizan su autonomía y derecho a aprender."
+    }
+  ]
+}

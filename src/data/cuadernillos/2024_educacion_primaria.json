@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2024-primaria",
+  "titulo": "Nombramiento Docente 2024 · Educación Primaria",
+  "descripcion": "Casuística especializada para el nivel Primaria: enfoque comunicativo, resolución de problemas matemáticos, indagación científica y ciudadanía.",
+  "anio": 2024,
+  "proceso": "Nombramiento",
+  "especialidad": "Educación Primaria",
+  "nivel": "Primaria",
+  "bloque": "Educación Primaria",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "n24-pri-01",
+      "numero": 1,
+      "area": "Matemática en Primaria",
+      "enunciado": "Una docente de tercer grado plantea el siguiente problema: «Lucía tiene 28 figuritas. Si le regala algunas a su hermano y ahora le quedan 19, ¿cuántas figuritas regaló?». Un estudiante responde «47» porque sumó 28 + 19. ¿Qué intervención pedagógica es más pertinente para ayudarlo a comprender la situación?",
+      "opciones": {
+        "A": "Indicarle que está mal y escribirle en la pizarra que cuando dice 'regala' siempre se debe restar.",
+        "B": "Pedirle que represente con material concreto las 28 figuritas iniciales, separe las que quedaron al final y observe qué ocurre con la cantidad inicial.",
+        "C": "Asignarle diez ejercicios repetitivos de sustracción vertical con canje para que practique el algoritmo.",
+        "D": "Cambiar el problema por uno más sencillo con números menores a diez para evitar frustración."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En el enfoque de resolución de problemas (PAEV de cambio), las palabras clave ('regala') no deben enseñarse como reglas mecánicas. Representar con material concreto permite al niño visualizar la relación entre estado inicial, transformación y estado final."
+    },
+    {
+      "id": "n24-pri-02",
+      "numero": 2,
+      "area": "Comunicación en Primaria",
+      "enunciado": "Los estudiantes de cuarto grado están escribiendo afiches para promover el cuidado del agua en la escuela. Antes de pasar a la versión final, el docente organiza parejas para que intercambien sus borradores usando una guía con preguntas sobre el destinatario, la claridad del mensaje y la coherencia entre imagen y texto. ¿Qué etapa de la producción escrita están realizando?",
+      "opciones": {
+        "A": "La planificación inicial del propósito comunicativo.",
+        "B": "La revisión colaborativa entre pares para mejorar la adecuación y coherencia del texto.",
+        "C": "La caligrafía decorativa y corrección ortográfica aislada.",
+        "D": "La transcripción literal de modelos impresos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Dentro del proceso didáctico de producción de textos (planificación, textualización y revisión), la revisión guiada entre pares fortalece la conciencia del destinatario y la mejora continua del texto."
+    },
+    {
+      "id": "n24-pri-03",
+      "numero": 3,
+      "area": "Ciencia y Tecnología",
+      "enunciado": "En quinto grado, los niños investigan qué tipo de suelo retiene más agua para el biohuerto escolar. Tienen muestras de suelo arenoso, arcilloso y humífero, además de embudos, vasos medidores y agua. ¿Qué variable deben mantener constante para que el experimento sea válido?",
+      "opciones": {
+        "A": "El color de los vasos medidores utilizados en cada estación.",
+        "B": "La cantidad de suelo y el volumen inicial de agua vertida en cada muestra.",
+        "C": "El resultado final de agua filtrada en todos los embudos.",
+        "D": "El tipo de suelo, usando únicamente tierra arenosa en los tres casos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En la competencia 'Indaga mediante métodos científicos', el control de variables exige mantener constantes las condiciones intervinientes (cantidad de muestra y volumen inicial de agua) para atribuir las diferencias exclusivamente a la variable independiente (tipo de suelo)."
+    },
+    {
+      "id": "n24-pri-04",
+      "numero": 4,
+      "area": "Personal Social",
+      "enunciado": "Durante una asamblea de aula en sexto grado, los estudiantes proponen dos actividades distintas para el aniversario escolar y no logran consenso rápido. Algunos proponen decidir por sorteo y otros argumentan a favor de escuchar las razones de cada propuesta antes de votar. ¿Qué acción docente fortalece mejor la competencia ciudadana?",
+      "opciones": {
+        "A": "Elegir la opción que implique menos trabajo logístico para ahorrar tiempo de clase.",
+        "B": "Facilitar un espacio deliberativo donde cada grupo sustente beneficios y viabilidad antes de someterlo a votación informada.",
+        "C": "Realizar un sorteo inmediato para evitar que los estudiantes discutan sus puntos de vista.",
+        "D": "Suspender la actividad del aniversario hasta que el grupo aprenda a ponerse de acuerdo solo."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La competencia 'Convive y participa democráticamente' promueve la deliberación sobre asuntos de interés común: escuchar argumentos, evaluar el bienestar colectivo y luego consensuar o votar de forma informada."
+    },
+    {
+      "id": "n24-pri-05",
+      "numero": 5,
+      "area": "Matemática en Primaria",
+      "enunciado": "Un estudiante de segundo grado escribe «treinta y cuatro» como «304». ¿Qué dificultad conceptual evidencia el estudiante respecto al sistema de numeración decimal?",
+      "opciones": {
+        "A": "Desconoce el orden alfabético de los nombres de los números.",
+        "B": "Yuxtapone la representación del treinta (30) y del cuatro (4) sin comprender el valor posicional de las decenas.",
+        "C": "Confunde las operaciones de multiplicación y división por diez.",
+        "D": "Presenta un error exclusivamente motriz al trazar el dígito cero."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Es un error constructivo típico en el aprendizaje de la numeración escrita: el niño transcribe tal como escucha ('treinta' = 30, 'cuatro' = 4), lo que indica que requiere trabajar con material base diez y tableros posicionales para comprender el agrupamiento decimal."
+    },
+    {
+      "id": "n24-pri-06",
+      "numero": 6,
+      "area": "Comunicación en Primaria",
+      "enunciado": "En primer grado, un niño escribe «MPO» para representar la palabra «mariposa» y lee señalando cada letra mientras dice las sílabas «ma-ri-po-sa». ¿En qué nivel de apropiación de la escritura se encuentra según Emilia Ferreiro?",
+      "opciones": {
+        "A": "Nivel presilábico, porque aún no establece relación entre sonido y grafía.",
+        "B": "Nivel silábico con valor sonoro convencional, pues asigna una letra pertinente por cada sílaba que identifica.",
+        "C": "Nivel alfabético consolidado sin errores ortográficos.",
+        "D": "Nivel silábico sin valor sonoro convencional."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En el nivel silábico, el niño hace corresponder una grafía a cada emisión silábica; cuando usa letras que corresponden sonoramente a la palabra (M para ma, P para po, O para po/sa), se trata de escritura silábica con valor sonoro convencional."
+    },
+    {
+      "id": "n24-pri-07",
+      "numero": 7,
+      "area": "Ciencia y Tecnología",
+      "enunciado": "Al abordar el tema de la nutrición, una estudiante afirma: «Las plantas comen tierra por sus raíces, igual que nosotros comemos pan». ¿Cuál es la secuencia más adecuada para ayudar a reestructurar esta idea previa?",
+      "opciones": {
+        "A": "Corregirla de inmediato explicando la ecuación química de la fotosíntesis para que la copie en su cuaderno.",
+        "B": "Diseñar una indagación comparativa observando cultivos hidropónicos (agua con nutrientes sin tierra) y plantas en oscuridad vs. luz.",
+        "C": "Pedirle que memorice los nombres de los tejidos vasculares xilema y floema.",
+        "D": "Aceptar su afirmación como válida porque en primaria no se aborda la fotosíntesis."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El cambio conceptual requiere contrastar las ideas previas del estudiante con evidencias observables (cultivo sin tierra + necesidad de luz), permitiéndole construir la noción de nutrición autótrofa."
+    },
+    {
+      "id": "n24-pri-08",
+      "numero": 8,
+      "area": "Matemática en Primaria",
+      "enunciado": "Al trabajar fracciones en cuarto grado, la docente pide a los estudiantes identificar en qué figura se ha sombreado 1/4 del total. Algunos niños eligen un triángulo dividido en 4 franjas verticales de distinto ancho con una franja sombreada. ¿Qué aspecto fundamental de la fracción parte-todo deben reforzar?",
+      "opciones": {
+        "A": "Que el numerador siempre debe ser mayor que el denominador.",
+        "B": "Que las partes en que se divide la unidad deben ser equivalentes en área o magnitud, no solo ser cuatro trozos cualesquiera.",
+        "C": "Que las fracciones solo pueden representarse en círculos y nunca en triángulos.",
+        "D": "Que el denominador indica cuántas figuras hay en la hoja."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Una concepción errónea frecuente es contar las partes sin verificar su equidad. Es esencial usar material manipulable y particiones diversas para comprender que las partes deben ser congruentes o equivalentes en superficie."
+    },
+    {
+      "id": "n24-pri-09",
+      "numero": 9,
+      "area": "Tutoría y Convivencia",
+      "enunciado": "Un estudiante de quinto grado llega constantemente cansado, evita participar en juegos y ha bajado su rendimiento. Un compañero comenta que el niño trabaja ayudando en un taller hasta tarde. ¿Cuál debe ser la primera acción responsable del docente tutor?",
+      "opciones": {
+        "A": "Exponer la situación frente a toda la clase para generar solidaridad entre sus compañeros.",
+        "B": "Conversar en privado con el estudiante en un clima de confianza y acoger su situación para coordinar apoyo con la dirección y la familia.",
+        "C": "Exigirle tareas adicionales para que compense sus calificaciones bajas.",
+        "D": "Ignorar el hecho mientras el estudiante no interrumpa las clases."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La acción tutorial exige escucha empática, confidencialidad y protección de derechos del niño, activando las redes de apoyo escolar y familiar sin revictimizarlo ni exponerlo públicamente."
+    },
+    {
+      "id": "n24-pri-10",
+      "numero": 10,
+      "area": "Comunicación en Primaria",
+      "enunciado": "Al leer un cuento tradicional, el docente detiene la lectura justo antes del desenlace y pregunta: «Según las pistas que dio el personaje en el segundo capítulo, ¿qué creen que decidirá hacer ahora y por qué?». ¿Qué capacidad de comprensión lectora está promoviendo?",
+      "opciones": {
+        "A": "Recuperación literal de nombres propios del texto.",
+        "B": "Elaboración de inferencias y predicciones fundamentadas en indicios textuales.",
+        "C": "Evaluación de la velocidad lectora en palabras por minuto.",
+        "D": "Reconocimiento de reglas de acentuación diacrítica."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Predecir a partir de pistas implícitas y explícitas del texto desarrolla la capacidad de inferir e interpretar información, conectando los sucesos previos con posibles consecuencias narrativas."
+    }
+  ]
+}

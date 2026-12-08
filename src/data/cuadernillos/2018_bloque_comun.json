@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2018-bloque-comun",
+  "titulo": "Nombramiento Docente 2018 · Bloque Común",
+  "descripcion": "Simulador clásico de comprensión lectora, razonamiento lógico-matemático y fundamentos pedagógicos del currículo por competencias.",
+  "anio": 2018,
+  "proceso": "Nombramiento",
+  "especialidad": "Todas las especialidades",
+  "nivel": "Todos los niveles",
+  "bloque": "Bloque Común",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "n18-bc-01",
+      "numero": 1,
+      "area": "Comprensión Lectora",
+      "enunciado": "Lea el siguiente enunciado: «Un libro no es un objeto acabado cuando sale de la imprenta; cobra sentido pleno recién cuando dialoga con la experiencia, las preguntas y las dudas de quien lo lee». ¿Qué idea resume mejor la postura del autor?",
+      "opciones": {
+        "A": "La calidad de un libro depende exclusivamente del diseño de su impresión.",
+        "B": "El lector cumple un rol activo en la construcción del significado de un texto.",
+        "C": "Los libros antiguos pierden validez frente a las dudas contemporáneas.",
+        "D": "La lectura silenciosa impide el diálogo sobre las obras."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Desde la estética de la recepción y el enfoque comunicativo, leer no es decodificar pasivamente sino interactuar con el texto desde los saberes y experiencias del lector."
+    },
+    {
+      "id": "n18-bc-02",
+      "numero": 2,
+      "area": "Razonamiento Lógico",
+      "enunciado": "Tres docentes —Lucía, Marcos y Nora— nacieron en años distintos: 1984, 1988 y 1992, no necesariamente en ese orden. Si Lucía es menor que Marcos, y Nora no nació en 1988 ni es la mayor del grupo, ¿en qué año nació cada uno?",
+      "opciones": {
+        "A": "Marcos en 1984, Lucía en 1988 y Nora en 1992.",
+        "B": "Nora en 1984, Marcos en 1988 y Lucía en 1992.",
+        "C": "Marcos en 1984, Nora en 1988 y Lucía en 1992.",
+        "D": "Lucía en 1984, Marcos en 1988 y Nora en 1992."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "La mayor nació en 1984 y la menor en 1992. Nora no es la mayor (no 1984) ni nació en 1988, por lo tanto Nora nació en 1992. Como Lucía es menor que Marcos, Marcos nació en 1984 y Lucía en 1988."
+    },
+    {
+      "id": "n18-bc-03",
+      "numero": 3,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "Un docente observa que dos estudiantes culminaron una actividad retadora quince minutos antes que el resto y empiezan a conversar distrayendo a sus compañeros. ¿Cuál es la respuesta pedagógica más adecuada?",
+      "opciones": {
+        "A": "Reprenderlos por hablar y ordenarles permanecer en silencio mirando la pared.",
+        "B": "Proponerles actividades de profundización o retos complementarios que amplíen su aprendizaje.",
+        "C": "Darles más ejercicios idénticos repetitivos como castigo por terminar pronto.",
+        "D": "Dejarlos salir al patio mientras los demás trabajan."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Atender los distintos ritmos de aprendizaje requiere ofrecer actividades de extensión o profundización desafiantes para quienes avanzan más rápido, manteniendo el foco pedagógico sin castigar la eficiencia."
+    },
+    {
+      "id": "n18-bc-04",
+      "numero": 4,
+      "area": "Evaluación Formativa",
+      "enunciado": "¿Cuál de las siguientes prácticas docentes corresponde genuinamente a una evaluación formativa continua?",
+      "opciones": {
+        "A": "Aplicar una única prueba escrita sorpresa al finalizar el trimestre.",
+        "B": "Recoger evidencias durante el proceso, analizar las dificultades específicas y ajustar la enseñanza junto con el estudiante.",
+        "C": "Asignar notas por asistencia y presentación del cuaderno forrado.",
+        "D": "Publicar un ranking en la puerta del aula con los puntajes de menor a mayor."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La evaluación formativa es un proceso sistemático integrado en la enseñanza que permite tanto al docente reajustar su práctica como al estudiante comprender cómo mejorar antes de la valoración final."
+    },
+    {
+      "id": "n18-bc-05",
+      "numero": 5,
+      "area": "Razonamiento Lógico",
+      "enunciado": "Un taller pedagógico dura 2 horas y 45 minutos. Si comienza exactamente a las 8:35 a.m. y tiene un receso intermedio de 15 minutos incluido dentro del tiempo total del taller, ¿a qué hora concluye?",
+      "opciones": {
+        "A": "11:05 a.m.",
+        "B": "11:20 a.m.",
+        "C": "11:35 a.m.",
+        "D": "10:50 a.m."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Dado que el receso está incluido dentro de las 2 horas y 45 minutos totales: 8:35 + 2 h = 10:35; 10:35 + 45 min = 11:20 a.m."
+    },
+    {
+      "id": "n18-bc-06",
+      "numero": 6,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "¿Qué implica afirmar que una competencia es un 'saber actuar complejo' según el Currículo Nacional?",
+      "opciones": {
+        "A": "Que basta con memorizar definiciones conceptuales para ser competente.",
+        "B": "Que el estudiante combina de forma pertinente diversas capacidades (conocimientos, habilidades y actitudes) para resolver situaciones reales con sentido ético.",
+        "C": "Que cada capacidad debe evaluarse de manera aislada y descontextualizada.",
+        "D": "Que las competencias solo se adquieren fuera del sistema escolar."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Ser competente supone movilizar y combinar sinérgicamente capacidades distintas frente a un propósito y contexto específico, no acumular saberes fragmentados."
+    },
+    {
+      "id": "n18-bc-07",
+      "numero": 7,
+      "area": "Comprensión Lectora",
+      "enunciado": "«En las escuelas donde el error es sancionado como fracaso, los estudiantes evitan arriesgar hipótesis; en cambio, cuando el error se analiza como indicio del pensamiento en construcción, la participación y la profundidad argumentativa crecen notablemente». ¿Qué relación lógica conecta ambas partes de la oración?",
+      "opciones": {
+        "A": "Causa y consecuencia directa entre dos fenómenos idénticos.",
+        "B": "Contraste entre dos culturas pedagógicas opuestas frente al error.",
+        "C": "Secuencia temporal cronológica entre primaria y secundaria.",
+        "D": "Ejemplificación de un mismo modelo de sanción."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El conector 'en cambio' introduce un contraste explícito entre una cultura punitiva del error y una cultura formativa que lo aprovecha pedagógicamente."
+    },
+    {
+      "id": "n18-bc-08",
+      "numero": 8,
+      "area": "Razonamiento Lógico",
+      "enunciado": "En una mesa circular hay 6 sillas distribuidas simétricamente. Se sientan 6 profesores: A, B, C, D, E y F. Se sabe que A está frente a D; B está junto y a la derecha de A; C está frente a B; y F no está junto a D. ¿Quién está frente a E?",
+      "opciones": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "F"
+      },
+      "respuestaCorrecta": "D",
+      "retroalimentacion": "Al estar frente a frente por pares: A ↔ D, B ↔ C. Los únicos dos lugares libres restantes quedan necesariamente opuestos entre sí, por lo que E está frente a F (y F frente a E)."
+    },
+    {
+      "id": "n18-bc-09",
+      "numero": 9,
+      "area": "Convivencia Escolar",
+      "enunciado": "Al redactar las normas de convivencia del aula al inicio del año, un docente propone redactarlas en sentido positivo (por ejemplo: «Escuchamos con atención cuando un compañero opina» en lugar de «Está prohibido interrumpir»). ¿Cuál es el beneficio pedagógico de este criterio?",
+      "opciones": {
+        "A": "Visibiliza la conducta esperada y el valor detrás de la norma, orientando la autorregulación positiva.",
+        "B": "Elimina la necesidad de respetar los turnos de palabra.",
+        "C": "Permite aplicar sanciones más severas automáticamente.",
+        "D": "Reduce la participación de los estudiantes en la elaboración de acuerdos."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Las normas formuladas en positivo comunican claramente qué se busca construir para el bienestar común, favoreciendo su comprensión e internalización frente a listas prohibitivas."
+    },
+    {
+      "id": "n18-bc-10",
+      "numero": 10,
+      "area": "Transferencia del Aprendizaje",
+      "enunciado": "Luego de aprender a calcular porcentajes en Matemática usando recibos simulados, el docente pide a los estudiantes analizar descuentos reales en folletos de tiendas locales para decidir qué compra resulta más conveniente. ¿Qué proceso pedagógico se evidencia?",
+      "opciones": {
+        "A": "Conflicto cognitivo inicial.",
+        "B": "Transferencia del aprendizaje a situaciones nuevas y cotidianas.",
+        "C": "Repetición mecánica de algoritmos.",
+        "D": "Evaluación diagnóstica sin contenido previo."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La transferencia ocurre cuando el estudiante aplica de manera autónoma lo aprendido en el aula para resolver problemas auténticos en contextos distintos al original."
+    }
+  ]
+}

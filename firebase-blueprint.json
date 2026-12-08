@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del docente autenticado para respaldar su historial de simulacros.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "ID único de Firebase Auth del usuario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre visible del docente.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo electrónico verificado del docente.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de creación del servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de última actualización del servidor."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Registro inmutable de un intento de examen completado por el docente.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID del usuario propietario del intento.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cuadernilloId": {
+          "type": "string",
+          "description": "Identificador del cuadernillo evaluado.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cuadernilloTitulo": {
+          "type": "string",
+          "description": "Título del cuadernillo al momento de rendir el examen.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "anio": {
+          "type": "number",
+          "description": "Año del cuadernillo (ej. 2024)."
+        },
+        "bloque": {
+          "type": "string",
+          "description": "Bloque temático o especialidad general.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "especialidad": {
+          "type": "string",
+          "description": "Especialidad o nivel del examen.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "modo": {
+          "type": "string",
+          "enum": ["simulacro", "practica"],
+          "description": "Modalidad de evaluación utilizada."
+        },
+        "puntajeObtenido": {
+          "type": "number",
+          "description": "Puntaje obtenido por el docente."
+        },
+        "puntajeTotal": {
+          "type": "number",
+          "description": "Puntaje máximo posible del cuadernillo."
+        },
+        "totalPreguntas": {
+          "type": "number",
+          "description": "Cantidad total de preguntas del cuadernillo."
+        },
+        "correctas": {
+          "type": "number",
+          "description": "Cantidad de respuestas correctas."
+        },
+        "incorrectas": {
+          "type": "number",
+          "description": "Cantidad de respuestas incorrectas."
+        },
+        "omitidas": {
+          "type": "number",
+          "description": "Cantidad de preguntas sin responder."
+        },
+        "porcentajeAcierto": {
+          "type": "number",
+          "description": "Porcentaje de acierto entre 0 y 100."
+        },
+        "tiempoUtilizadoSegundos": {
+          "type": "number",
+          "description": "Tiempo empleado en segundos."
+        },
+        "duracionTotalSegundos": {
+          "type": "number",
+          "description": "Duración asignada del examen en segundos."
+        },
+        "respuestasUsuario": {
+          "type": "object",
+          "description": "Mapa de respuestas seleccionadas por ID de pregunta."
+        },
+        "marcadas": {
+          "type": "array",
+          "description": "Lista de IDs de preguntas marcadas para revisar."
+        },
+        "completadoEnISO": {
+          "type": "string",
+          "description": "Fecha ISO de finalización para ordenamiento legible.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor al registrar el intento."
+        }
+      },
+      "required": [
+        "userId",
+        "cuadernilloId",
+        "cuadernilloTitulo",
+        "anio",
+        "bloque",
+        "especialidad",
+        "modo",
+        "puntajeObtenido",
+        "puntajeTotal",
+        "totalPreguntas",
+        "correctas",
+        "incorrectas",
+        "omitidas",
+        "porcentajeAcierto",
+        "tiempoUtilizadoSegundos",
+        "duracionTotalSegundos",
+        "respuestasUsuario",
+        "marcadas",
+        "completadoEnISO",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Documento privado del perfil de usuario docente."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Historial de intentos de examen pertenecientes exclusivamente al usuario propietario."
+    }
+  }
+}

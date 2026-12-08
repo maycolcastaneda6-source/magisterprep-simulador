@@ -1,0 +1,6 @@
+{
+  "name": "MagisterPrep",
+  "description": "Plataforma interactiva de simuladores de examen docente para nombramiento y contrato, con modo simulacro, modo práctica, navegador de preguntas y revisión pedagógica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2024-bloque-comun",
+  "titulo": "Nombramiento Docente 2024 · Bloque Común",
+  "descripcion": "Evaluación de conocimientos generales del CNEB, comprensión lectora, razonamiento lógico y principios pedagógicos transversales a todos los niveles.",
+  "anio": 2024,
+  "proceso": "Nombramiento",
+  "especialidad": "Todas las especialidades",
+  "nivel": "Todos los niveles",
+  "bloque": "Bloque Común",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "n24-bc-01",
+      "numero": 1,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "Durante una sesión de aprendizaje sobre resolución de conflictos en el aula, una docente nota que dos estudiantes discuten sobre quién debe liderar la exposición grupal. En lugar de asignar ella misma al líder, les pide que identifiquen qué busca cada uno y propongan criterios justos para tomar una decisión conjunta. ¿Qué enfoque pedagógico promueve principalmente la docente?",
+      "opciones": {
+        "A": "El condicionamiento operante basado en el refuerzo positivo de conductas colaborativas.",
+        "B": "El desarrollo de la autonomía y la autorregulación en el marco de una convivencia democrática.",
+        "C": "La evaluación sumativa de actitudes mediante listas de cotejo individuales.",
+        "D": "La transmisión expositiva de normas institucionales establecidas en el reglamento interno."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Según el enfoque de convivencia democrática y el desarrollo de competencias ciudadanas del CNEB, el docente actúa como mediador para que los estudiantes analicen el conflicto, expresen sus necesidades y construyan acuerdos autónomos en lugar de imponer soluciones verticales."
+    },
+    {
+      "id": "n24-bc-02",
+      "numero": 2,
+      "area": "Evaluación Formativa",
+      "enunciado": "Al revisar los ensayos argumentativos de sus estudiantes, un docente escribe al margen de uno de ellos: «Tu postura inicial es clara, pero en el segundo párrafo mencionas dos estadísticas sin explicar cómo respaldan tu tesis. ¿Qué conectores causales o explicativos podrías añadir para vincular esos datos con tu argumento central?». ¿A qué tipo de retroalimentación corresponde esta intervención?",
+      "opciones": {
+        "A": "Retroalimentación elemental, porque señala únicamente si el trabajo cumple o no con la consigna.",
+        "B": "Retroalimentación incorrecta, porque no incluye la calificación literal correspondiente al estándar.",
+        "C": "Retroalimentación por descubrimiento o reflexión, porque guía al estudiante a analizar y mejorar su propio desempeño.",
+        "D": "Retroalimentación descriptiva cerrada, porque proporciona directamente las frases que debe copiar."
+      },
+      "respuestaCorrecta": "C",
+      "retroalimentacion": "En la evaluación formativa (rúbricas de desempeño docente y aportes de Rebeca Anijovich), la retroalimentación por descubrimiento o reflexión describe logros y brechas y formula preguntas abiertas para que el estudiante piense y autorregule su mejora."
+    },
+    {
+      "id": "n24-bc-03",
+      "numero": 3,
+      "area": "Comprensión Lectora",
+      "enunciado": "Lea el siguiente fragmento: «La alfabetización digital no consiste únicamente en saber operar dispositivos o navegar por plataformas. Implica desarrollar criterio para verificar fuentes, comprender cómo los algoritmos filtran la información y producir mensajes éticos en entornos hiperconectados. Sin esta dimensión crítica, el acceso tecnológico amplifica la desinformación en lugar de reducir las brechas educativas». ¿Cuál es la idea principal del texto?",
+      "opciones": {
+        "A": "Los algoritmos de las redes sociales impiden el aprendizaje escolar autónomo.",
+        "B": "La compra de dispositivos tecnológicos es insuficiente si no hay conexión a internet.",
+        "C": "La verdadera alfabetización digital exige pensamiento crítico y ética más allá del manejo técnico.",
+        "D": "Los docentes deben prohibir el uso de plataformas digitales para evitar la desinformación."
+      },
+      "respuestaCorrecta": "C",
+      "retroalimentacion": "El párrafo contrasta el manejo meramente instrumental ('operar dispositivos') con la necesidad de criterio crítico y ético ('verificar fuentes', 'producir mensajes éticos'), concluyendo que sin esa dimensión crítica el acceso técnico no cierra brechas."
+    },
+    {
+      "id": "n24-bc-04",
+      "numero": 4,
+      "area": "Razonamiento Lógico",
+      "enunciado": "En una institución educativa se sabe que: (1) Todos los docentes que participan en el círculo de interaprendizaje aplican evaluación formativa. (2) Algunos docentes de Ciencia y Tecnología participan en el círculo de interaprendizaje. A partir de estas premisas, ¿qué afirmación se deduce con certeza?",
+      "opciones": {
+        "A": "Todos los docentes que aplican evaluación formativa son de Ciencia y Tecnología.",
+        "B": "Algunos docentes de Ciencia y Tecnología aplican evaluación formativa.",
+        "C": "Ningún docente de Comunicación participa en el círculo de interaprendizaje.",
+        "D": "Todos los docentes de Ciencia y Tecnología participan en el círculo de interaprendizaje."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Por silogismo categórico: si algunos docentes de CyT pertenecen al círculo de interaprendizaje, y todo miembro de ese círculo aplica evaluación formativa, entonces necesariamente ese subconjunto de docentes de CyT aplica evaluación formativa."
+    },
+    {
+      "id": "n24-bc-05",
+      "numero": 5,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "Un equipo docente planifica una unidad didáctica partiendo de una problemática real de su comunidad: el incremento de residuos plásticos en las riberas del río local. A partir de ello, diseñan productos y acciones comunicativas desde distintas áreas. ¿Qué proceso pedagógico están priorizando al iniciar con esta situación?",
+      "opciones": {
+        "A": "El diseño de una situación significativa que contextualiza el aprendizaje y genera conflicto cognitivo.",
+        "B": "La memorización mecánica de definiciones ecológicas previas a la práctica.",
+        "C": "La fragmentación de contenidos disciplinares sin vínculo con el entorno.",
+        "D": "La aplicación de una prueba diagnóstica estandarizada de opción múltiple."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Una situación significativa parte de un contexto real o simulado cercano al estudiante que plantea un reto alcanzable, moviliza saberes previos y da sentido funcional al desarrollo de competencias."
+    },
+    {
+      "id": "n24-bc-06",
+      "numero": 6,
+      "area": "Razonamiento Lógico",
+      "enunciado": "Cuatro docentes (Ana, Bruno, Carla y Diego) dictan cada uno un taller distinto: Robótica, Teatro, Debate y Ajedrez, en cuatro aulas numeradas del 1 al 4. Se sabe que: Ana está en el aula 1; el taller de Teatro se dicta en el aula 4; Bruno no dicta Debate ni está en el aula 2; Carla dicta Ajedrez y está junto al aula de Ana. ¿Qué taller dicta Bruno y en qué aula?",
+      "opciones": {
+        "A": "Robótica en el aula 3.",
+        "B": "Teatro en el aula 4.",
+        "C": "Debate en el aula 3.",
+        "D": "Robótica en el aula 2."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Ana está en el aula 1. Carla dicta Ajedrez y está junto a Ana, por tanto Carla está en el aula 2. El aula 4 es Teatro. A Bruno le quedan las aulas 3 o 4, pero no está en el 2 y no dicta Debate. Si Bruno estuviera en el 4 dictaría Teatro, lo cual dejaría a Diego en el 3 con Debate o Robótica; pero espera: revisemos la condición 'Bruno no dicta Debate ni está en el aula 2'. Si Bruno está en el aula 3 con Robótica, entonces Diego está en el aula 4 con Teatro, y Ana en el aula 1 con Debate. Todas las premisas se cumplen."
+    },
+    {
+      "id": "n24-bc-07",
+      "numero": 7,
+      "area": "Conocimientos Pedagógicos",
+      "enunciado": "Antes de explicar el concepto de densidad en clase, una profesora coloca una naranja con cáscara y otra pelada en un recipiente con agua, observando que la primera flota y la segunda se hunde. Luego pregunta a los estudiantes por qué creen que ocurre esto. ¿Cuál es la intención pedagógica principal de esta estrategia?",
+      "opciones": {
+        "A": "Evaluar el dominio conceptual definitivo de la fórmula de la densidad.",
+        "B": "Activar saberes previos y provocar un conflicto cognitivo que despierte la indagación.",
+        "C": "Demonstrar que la observación empírica reemplaza a las leyes físicas.",
+        "D": "Mantener el silencio del aula mediante una actividad recreativa aislada."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El fenómeno contraintuitivo desafía las ideas iniciales del estudiante (la naranja con cáscara pesa más pero flota gracias al aire atrapado en la cáscara porosa), generando conflicto cognitivo y motivación para construir el concepto científico."
+    },
+    {
+      "id": "n24-bc-08",
+      "numero": 8,
+      "area": "Comprensión Lectora",
+      "enunciado": "En un artículo sobre educación inclusiva se afirma: «Ajustar el currículo bajo los principios del Diseño Universal para el Aprendizaje (DUA) no significa rebajar las expectativas académicas, sino diversificar los medios de representación, expresión e implicación para que cada estudiante alcance la competencia». Según el texto, ¿qué busca el DUA?",
+      "opciones": {
+        "A": "Crear un currículo paralelo de menor exigencia para estudiantes con discapacidad.",
+        "B": "Estandarizar un único formato de examen escrito para garantizar igualdad.",
+        "C": "Ofrecer múltiples rutas de acceso y expresión manteniendo altas expectativas para todos.",
+        "D": "Eliminar la evaluación formativa en aulas heterogéneas."
+      },
+      "respuestaCorrecta": "C",
+      "retroalimentacion": "El texto precisa explícitamente que el DUA no reduce expectativas académicas, sino que flexibiliza cómo se presenta la información, cómo responden los estudiantes y cómo se motivan, respetando la variabilidad humana."
+    },
+    {
+      "id": "n24-bc-09",
+      "numero": 9,
+      "area": "Razonamiento Lógico",
+      "enunciado": "En una capacitación docente asisten 120 profesores. El 60% son de Educación Primaria y el resto de Educación Secundaria. Si el 25% de los profesores de Primaria y el 50% de los de Secundaria ya cuentan con certificación digital, ¿cuántos asistentes en total tienen certificación digital?",
+      "opciones": {
+        "A": "36 docentes.",
+        "B": "42 docentes.",
+        "C": "48 docentes.",
+        "D": "54 docentes."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Primaria: 60% de 120 = 72 docentes; 25% de 72 = 18 con certificación. Secundaria: 40% de 120 = 48 docentes; 50% de 48 = 24 con certificación. Total = 18 + 24 = 42 docentes."
+    },
+    {
+      "id": "n24-bc-10",
+      "numero": 10,
+      "area": "Metacognición",
+      "enunciado": "Al concluir un proyecto de investigación escolar, el docente entrega una ficha con tres preguntas: «¿Qué estrategia te ayudó más a organizar tus fuentes?», «¿En qué momento sentiste mayor dificultad y cómo la superaste?» y «¿Qué harías distinto en un próximo proyecto?». ¿Qué proceso cognitivo busca desarrollar principalmente?",
+      "opciones": {
+        "A": "La memorización literal de los contenidos expuestos.",
+        "B": "La metacognición sobre el propio proceso de aprendizaje.",
+        "C": "La competencia competitiva entre equipos de trabajo.",
+        "D": "La transferencia mecánica de procedimientos algorítmicos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La metacognición implica tomar conciencia y reflexionar sobre cómo se aprende, qué estrategias funcionaron, qué obstáculos surgieron y cómo regular futuros desempeños de manera autónoma."
+    }
+  ]
+}

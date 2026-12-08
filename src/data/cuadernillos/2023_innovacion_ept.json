@@ -1,0 +1,154 @@
+{
+  "id": "nombramiento-2023-ept-innovacion",
+  "titulo": "Nombramiento y Contrato 2023 · Innovación Pedagógica / EPT",
+  "descripcion": "Casuística de Educación para el Trabajo, proyectos de emprendimiento económico y social, metodología Design Thinking, Lean Canvas y competencia digital.",
+  "anio": 2023,
+  "proceso": "Nombramiento y Contrato",
+  "especialidad": "Innovación Pedagógica / EPT",
+  "nivel": "Secundaria",
+  "bloque": "Innovación Pedagógica / EPT",
+  "duracionMinutos": 25,
+  "puntajeTotal": 200,
+  "preguntas": [
+    {
+      "id": "e23-ept-01",
+      "numero": 1,
+      "area": "Design Thinking",
+      "enunciado": "Un equipo de estudiantes de cuarto de secundaria quiere diseñar un servicio para reducir el desperdicio de alimentos en el quiosco escolar. Antes de proponer soluciones, entrevistan a estudiantes, padres y concesionarios, y observan los horarios de recreo. ¿A qué fase del Design Thinking corresponde esta acción?",
+      "opciones": {
+        "A": "Prototipar, porque ya están construyendo el producto mínimo viable.",
+        "B": "Empatizar, porque buscan comprender profundamente las necesidades, hábitos y frustraciones reales de los usuarios.",
+        "C": "Evaluar, porque miden las ventas finales del servicio.",
+        "D": "Idear, porque realizan una lluvia de ideas sin contacto con el usuario."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La fase Empatizar es el punto de partida del Design Thinking: mediante observación y entrevistas en contexto se descubren necesidades explícitas y latentes antes de definir el problema o idear soluciones."
+    },
+    {
+      "id": "e23-ept-02",
+      "numero": 2,
+      "area": "Lean Canvas y Emprendimiento",
+      "enunciado": "En la elaboración del lienzo Lean Canvas para un emprendimiento escolar de cuadernos ecológicos con papel reciclado, un grupo redacta: «Cuadernos personalizables hechos a mano que duran todo el año escolar a mitad de precio que las marcas comerciales». ¿En qué bloque del lienzo debe ubicarse esta formulación?",
+      "opciones": {
+        "A": "Estructura de costos.",
+        "B": "Propuesta de valor única.",
+        "C": "Métricas clave.",
+        "D": "Canales de distribución."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La Propuesta de Valor Única explica de manera clara y convincente por qué el producto o servicio es diferente, relevante y merece ser elegido por el segmento de clientes."
+    },
+    {
+      "id": "e23-ept-03",
+      "numero": 3,
+      "area": "Innovación Pedagógica y TIC",
+      "enunciado": "Una docente de Innovación Pedagógica observa que los docentes de su institución solo usan la pizarra digital para proyectar diapositivas con texto que los estudiantes copian en sus cuadernos. Según el modelo SAMR de integración tecnológica, ¿en qué nivel se encuentra esta práctica y hacia qué nivel debería avanzar?",
+      "opciones": {
+        "A": "Se encuentra en Redefinición y debe retroceder a Sustitución.",
+        "B": "Se encuentra en Sustitución, sin mejora funcional significativa; conviene avanzar hacia Modificación o Redefinición mediante actividades colaborativas e interactivas.",
+        "C": "Se encuentra en Transformación plena porque utiliza hardware moderno.",
+        "D": "No aplica el modelo SAMR porque solo contempla software de programación."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "En el modelo SAMR (Puentedura), reemplazar la pizarra tradicional por diapositivas estáticas es mera Sustitución. La innovación pedagógica apunta a Modificación y Redefinición, creando experiencias de aprendizaje inviables sin tecnología."
+    },
+    {
+      "id": "e23-ept-04",
+      "numero": 4,
+      "area": "Prototipado y Validación",
+      "enunciado": "Un equipo de EPT diseñó una aplicación móvil para conectar a agricultores locales con consumidores. Antes de programar la aplicación completa, elaboran maquetas de papel (wireframes) para que diez vecinos simulen hacer un pedido y opinen sobre la facilidad de uso. ¿Cuál es el propósito pedagógico y técnico de esta decisión?",
+      "opciones": {
+        "A": "Evitar enseñar programación por bloques o lenguajes web durante el bimestre.",
+        "B": "Validar tempranamente supuestos con usuarios reales a bajo costo y tiempo antes de invertir en el desarrollo final.",
+        "C": "Presentar el producto terminado a una feria empresarial regional.",
+        "D": "Sustituir el análisis de costos por dibujos decorativos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El prototipado rápido de baja fidelidad permite fallar temprano y barato, recoger retroalimentación auténtica del usuario (Malla Receptora de Información) e iterar antes de construir la solución definitiva."
+    },
+    {
+      "id": "e23-ept-05",
+      "numero": 5,
+      "area": "Pensamiento Computacional",
+      "enunciado": "Para resolver el reto de automatizar el riego de un invernadero escolar, el docente pide a los estudiantes que dividan el problema en subproblemas manejables: medición de humedad, activación de bomba, registro de datos y alertas visuales. ¿Qué habilidad del pensamiento computacional están aplicando?",
+      "opciones": {
+        "A": "Descomposición.",
+        "B": "Compilación binaria.",
+        "C": "Depuración aleatoria.",
+        "D": "Cifrado simétrico."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Los cuatro pilares del pensamiento computacional son descomposición, reconocimiento de patrones, abstracción y diseño de algoritmos. Dividir un sistema complejo en partes manejables corresponde a la descomposición."
+    },
+    {
+      "id": "e23-ept-06",
+      "numero": 6,
+      "area": "Gestión de Proyectos EPT",
+      "enunciado": "Al calcular el punto de equilibrio de un proyecto productivo de mermeladas artesanales, los estudiantes determinan que sus costos fijos mensuales son S/ 300, el costo variable por frasco es S/ 4 y el precio de venta por frasco es S/ 10. ¿Cuántos frascos deben vender como mínimo al mes para no perder ni ganar?",
+      "opciones": {
+        "A": "30 frascos.",
+        "B": "50 frascos.",
+        "C": "75 frascos.",
+        "D": "100 frascos."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "Punto de equilibrio = Costos Fijos / (Precio de Venta Unitario - Costo Variable Unitario) = 300 / (10 - 4) = 300 / 6 = 50 frascos."
+    },
+    {
+      "id": "e23-ept-07",
+      "numero": 7,
+      "area": "Design Thinking",
+      "enunciado": "Tras realizar las entrevistas de empatía, un grupo formula su Punto de Vista (POV) así: «Los adultos mayores del barrio necesitan una forma sencilla de recordar la toma de sus medicamentos porque suelen confundir los horarios cuando viven solos». ¿Qué paso sigue inmediatamente en la metodología?",
+      "opciones": {
+        "A": "Redactar la pregunta retadora '¿Cómo podríamos...?' para abrir la fase de Ideación.",
+        "B": "Calcular la tasa interna de retorno del proyecto a cinco años.",
+        "C": "Imprimir los empaques finales del producto.",
+        "D": "Repetir exactamente el mismo cuestionario sin cambios."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "Luego de sintetizar la fase Definir en un POV (Usuario + Necesidad + Insight), se formula la pregunta '¿Cómo podríamos...?' (How Might We) que sirve de puente directo hacia la fase Idear."
+    },
+    {
+      "id": "e23-ept-08",
+      "numero": 8,
+      "area": "Ciudadanía Digital",
+      "enunciado": "Durante la creación de un sitio web para su emprendimiento, un estudiante descarga fotografías de Internet sin licencia para usarlas como propias en su catálogo comercial. ¿Qué orientación debe brindar el docente?",
+      "opciones": {
+        "A": "Permitir el uso mientras no haya reclamo judicial directo contra la escuela.",
+        "B": "Orientar sobre derechos de autor y uso de bancos con licencias Creative Commons o producción de fotografías propias.",
+        "C": "Indicar que todo contenido público en buscadores carece de propiedad intelectual.",
+        "D": "Recortar las marcas de agua de las imágenes para que se vean profesionales."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "La competencia transversal 'Se desenvuelve en entornos virtuales' exige ciudadanía digital ética: respetar la propiedad intelectual, citar fuentes y emplear recursos con licencias abiertas como Creative Commons."
+    },
+    {
+      "id": "e23-ept-09",
+      "numero": 9,
+      "area": "Evaluación en EPT",
+      "enunciado": "Para evaluar la capacidad 'Trabaja cooperativamente para lograr objetivos y metas', ¿qué instrumento y evidencia resulta más coherente con el enfoque por competencias?",
+      "opciones": {
+        "A": "Una prueba escrita individual sobre la definición teórica de liderazgo.",
+        "B": "Una rúbrica analítica aplicada durante las sesiones de taller junto con registros de coevaluación y bitácora de roles asumidos.",
+        "C": "Calificar únicamente la presentación estética del producto el último día del trimestre.",
+        "D": "Asignar la misma nota a todo el grupo sin observar la participación real."
+      },
+      "respuestaCorrecta": "B",
+      "retroalimentacion": "El trabajo cooperativo se evidencia en la acción real del equipo: cumplir roles, gestionar desacuerdos y aportar metas compartidas, lo cual requiere observación sistemática con rúbrica y coevaluación."
+    },
+    {
+      "id": "e23-ept-10",
+      "numero": 10,
+      "area": "Innovación Pedagógica",
+      "enunciado": "Un docente de aula de innovación diseña una experiencia de aprendizaje basada en Aprendizaje Basado en Proyectos (ABP) donde cada equipo documenta sus avances semanales en un tablero Kanban (Por hacer, En proceso, Terminado). ¿Qué competencia transversal fortalece principalmente esta herramienta?",
+      "opciones": {
+        "A": "Gestiona su aprendizaje de manera autónoma.",
+        "B": "Asume una vida saludable.",
+        "C": "Aprecia de manera crítica manifestaciones artístico-culturales.",
+        "D": "Construye interpretaciones históricas."
+      },
+      "respuestaCorrecta": "A",
+      "retroalimentacion": "El uso de tableros Kanban permite planificar metas, monitorear tiempos, detectar cuellos de botella y ajustar estrategias de trabajo, núcleo de la competencia 'Gestiona su aprendizaje de manera autónoma'."
+    }
+  ]
+}
