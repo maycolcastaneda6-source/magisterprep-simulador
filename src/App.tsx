@@ -5,6 +5,7 @@ import { CatalogView } from './components/CatalogView';
 import { ExamResultsView } from './components/ExamResultsView';
 import { ExamSimulator } from './components/ExamSimulator';
 import { HistoryView } from './components/HistoryView';
+import { ProfileModal } from './components/ProfileModal';
 import { StartModeModal } from './components/StartModeModal';
 import { StudentManagementModal } from './components/StudentManagementModal';
 import { TeacherSettingsView } from './components/TeacherSettingsView';
@@ -51,6 +52,7 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [showStudentsModal, setShowStudentsModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
 
   const [customCuadernillos, setCustomCuadernillos] = useState<Cuadernillo[]>(() =>
     loadCustomCuadernillos()
@@ -167,6 +169,7 @@ export default function App() {
     setAuthLoading(true);
     setAuthNotice(null);
     setShowStudentsModal(false);
+    setShowProfileModal(false);
     try {
       if (firebaseUser) {
         await signOut(auth);
@@ -310,6 +313,7 @@ export default function App() {
         firebaseUser={firebaseUser}
         studentUser={studentUser}
         authLoading={authLoading}
+        onOpenProfileModal={() => setShowProfileModal(true)}
         onOpenStudentsModal={
           isAdmin && studentToken ? () => setShowStudentsModal(true) : undefined
         }
@@ -399,6 +403,26 @@ export default function App() {
           onClose={() => setShowStudentsModal(false)}
         />
       )}
+
+      <ProfileModal
+        open={showProfileModal}
+        firebaseUser={firebaseUser}
+        studentUser={studentUser}
+        attempts={attempts}
+        onClose={() => setShowProfileModal(false)}
+        onOpenHistory={() => {
+          setScreen({ type: 'section', section: 'history' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenSettings={
+          isAdmin && studentToken
+            ? () => {
+                setScreen({ type: 'section', section: 'settings' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }
