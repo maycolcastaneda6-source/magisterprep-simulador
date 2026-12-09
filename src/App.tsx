@@ -343,6 +343,10 @@ export default function App() {
               allCuadernillos.find((c) => c.id === screen.attempt.cuadernilloId) || null
             }
             onRetry={(c) => setPendingStartCuadernillo(c)}
+            onBackToHistory={() => {
+              setScreen({ type: 'section', section: 'history' });
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             onBackToCatalog={() => setScreen({ type: 'section', section: 'catalog' })}
           />
         ) : screen.section === 'catalog' ? (
