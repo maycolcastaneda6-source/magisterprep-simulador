@@ -104,14 +104,50 @@ export function CatalogView({
     [cuadernillos]
   );
 
-  const latestAttemptByExam = useMemo(() => {
-    const map = new Map<string, ExamAttempt>();
+  interface CuadernilloAttemptStats {
+    count: number;
+    latestAttempt: ExamAttempt;
+    bestAttempt: ExamAttempt;
+    hasCompleted: boolean;
+  }
+
+  const attemptStatsByExam = useMemo(() => {
+    const grouped = new Map<string, ExamAttempt[]>();
     for (const attempt of attempts) {
-      if (!map.has(attempt.cuadernilloId)) {
-        map.set(attempt.cuadernilloId, attempt);
+      const list = grouped.get(attempt.cuadernilloId);
+      if (list) {
+        list.push(attempt);
+      } else {
+        grouped.set(attempt.cuadernilloId, [attempt]);
       }
     }
-    return map;
+
+    const statsMap = new Map<string, CuadernilloAttemptStats>();
+    for (const [cuadernilloId, list] of grouped.entries()) {
+      const sorted = [...list].sort((a, b) => {
+        const timeA = Date.parse(a.completadoEnISO || '') || 0;
+        const timeB = Date.parse(b.completadoEnISO || '') || 0;
+        return timeB - timeA;
+      });
+      const latestAttempt = sorted[0];
+      const bestAttempt = sorted.reduce(
+        (best, cur) => (cur.puntajeObtenido > best.puntajeObtenido ? cur : best),
+        sorted[0]
+      );
+      const hasCompleted = sorted.some(
+        (a) =>
+          Boolean(a.completadoEnISO) &&
+          !(a.correctas + a.incorrectas === 0 && a.omitidas > 0)
+      );
+
+      statsMap.set(cuadernilloId, {
+        count: sorted.length,
+        latestAttempt,
+        bestAttempt,
+        hasCompleted,
+      });
+    }
+    return statsMap;
   }, [attempts]);
 
   const filteredCuadernillos = useMemo(() => {
@@ -370,7 +406,7 @@ export function CatalogView({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCuadernillos.map((item) => {
-              const lastAttempt = latestAttemptByExam.get(item.id);
+              const stats = attemptStatsByExam.get(item.id) ?? null;
               const theme = getBlockTheme(item.bloque);
               const BlockIcon = theme.Icon;
 
@@ -399,16 +435,40 @@ export function CatalogView({
                   {/* Card Body */}
                   <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                     <div>
-                      {/* Year & Process Rounded Badges */}
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${theme.badgeClass}`}
-                        >
-                          {item.anio}
-                        </span>
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200/80">
-                          {item.proceso}
-                        </span>
+                      {/* Year, Process & Completion Status Badges */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${theme.badgeClass}`}
+                          >
+                            {item.anio}
+                          </span>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200/80">
+                            {item.proceso}
+                          </span>
+                        </div>
+
+                        {stats && (
+                          <span
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${
+                              stats.hasCompleted
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/90'
+                                : 'bg-amber-50 text-amber-800 border border-amber-200/90'
+                            }`}
+                          >
+                            {stats.hasCompleted ? (
+                              <>
+                                <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                <span>Completado</span>
+                              </>
+                            ) : (
+                              <>
+                                <Clock className="w-3 h-3 shrink-0" />
+                                <span>En progreso</span>
+                              </>
+                            )}
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="text-lg font-bold text-slate-900 leading-snug mb-2 line-clamp-2 min-h-[3.1rem]">
@@ -436,13 +496,34 @@ export function CatalogView({
                         </span>
                       </div>
 
-                      {/* Subtle Completed Indicator */}
-                      {lastAttempt && (
-                        <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-medium tabular-nums">
-                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          <span>
-                            Completado · Último: {lastAttempt.puntajeObtenido}/{lastAttempt.puntajeTotal} pts ({lastAttempt.porcentajeAcierto}%)
-                          </span>
+                      {/* Compact Score & Attempt Summary (only when user has >= 1 attempt) */}
+                      {stats && (
+                        <div
+                          className={`rounded-xl px-3.5 py-2.5 border text-xs tabular-nums ${
+                            stats.hasCompleted
+                              ? 'bg-emerald-50/80 border-emerald-200/80 text-emerald-950'
+                              : 'bg-amber-50/80 border-amber-200/80 text-amber-950'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium">
+                              Última nota:{' '}
+                              <strong className="font-bold">
+                                {stats.latestAttempt.puntajeObtenido} / {stats.latestAttempt.puntajeTotal} pts
+                              </strong>{' '}
+                              <span className="opacity-80">
+                                ({stats.latestAttempt.porcentajeAcierto}%)
+                              </span>
+                            </span>
+                            <span className="font-semibold whitespace-nowrap shrink-0">
+                              {stats.count} {stats.count === 1 ? 'intento' : 'intentos'}
+                            </span>
+                          </div>
+                          {stats.count > 1 && (
+                            <p className="text-[11px] opacity-85 mt-1">
+                              Mejor puntaje: {stats.bestAttempt.puntajeObtenido} / {stats.bestAttempt.puntajeTotal} pts ({stats.bestAttempt.porcentajeAcierto}%)
+                            </p>
+                          )}
                         </div>
                       )}
 
@@ -451,7 +532,13 @@ export function CatalogView({
                         onClick={() => onSelectCuadernillo(item)}
                         className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shadow-xs"
                       >
-                        <span>Iniciar Examen</span>
+                        <span>
+                          {stats
+                            ? stats.hasCompleted
+                              ? 'Volver a intentar'
+                              : 'Continuar examen'
+                            : 'Iniciar Examen'}
+                        </span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
