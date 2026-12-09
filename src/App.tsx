@@ -355,6 +355,7 @@ export default function App() {
         ) : screen.section === 'history' ? (
           <HistoryView
             attempts={attempts}
+            cuadernillos={allCuadernillos}
             loading={attemptsLoading}
             firebaseUser={firebaseUser}
             studentUser={studentUser}
@@ -362,6 +363,7 @@ export default function App() {
               setScreen({ type: 'results', attempt });
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onRetryCuadernillo={(c) => setPendingStartCuadernillo(c)}
             onDeleteAttempt={handleDeleteAttempt}
             onGoCatalog={() => setScreen({ type: 'section', section: 'catalog' })}
           />
