@@ -105,7 +105,11 @@ async function loadStore(): Promise<AuthStoreData> {
       if (res.ok) {
         const json = (await res.json()) as { result?: string | null };
         if (typeof json.result === 'string' && json.result.length > 0) {
-          const parsed = normalizeStoreData(JSON.parse(json.result) as Partial<AuthStoreData>);
+          let rawParsed: unknown = JSON.parse(json.result);
+          if (typeof rawParsed === 'string') {
+            rawParsed = JSON.parse(rawParsed);
+          }
+          const parsed = normalizeStoreData(rawParsed as Partial<AuthStoreData>);
           memoryStore = parsed;
           return parsed;
         }
@@ -136,16 +140,20 @@ async function saveStore(store: AuthStoreData): Promise<void> {
   if (hasUpstashConfig()) {
     const baseUrl = process.env.UPSTASH_REDIS_REST_URL!.trim().replace(/\/+$/, '');
     const token = process.env.UPSTASH_REDIS_REST_TOKEN!.trim();
-    const res = await fetch(`${baseUrl}/set/${encodeURIComponent(UPSTASH_KEY)}`, {
+    const res = await fetch(baseUrl, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(JSON.stringify(store)),
+      body: JSON.stringify(['SET', UPSTASH_KEY, JSON.stringify(store)]),
     });
     if (!res.ok) {
       throw new Error('No se pudo guardar en almacenamiento remoto sin disco.');
+    }
+    const json = (await res.json().catch(() => ({}))) as { error?: string };
+    if (json.error) {
+      throw new Error(`Error al guardar en almacenamiento remoto: ${json.error}`);
     }
     return;
   }
@@ -551,7 +559,7 @@ async function startServer() {
     res.json({ token, user: sessionUser });
   });
 
-  // --- Self-Register Student Account ---
+  // --- Self-Register Account (Student or Teacher via respective access code) ---
   app.post('/api/auth/register-student', authRateLimiter, async (req: Request, res: Response) => {
     const store = await loadStore();
     const body = req.body as Record<string, unknown>;
@@ -563,8 +571,9 @@ async function startServer() {
 
     const username = normalizeUsername(rawUsername);
 
-    if (!isValidStudentAccessCode(accessCode, store)) {
-      res.status(401).json({ error: 'El código de autorización docente es inválido.' });
+    const roleResolution = resolveCodeLoginRole(accessCode, store);
+    if (!roleResolution.valid) {
+      res.status(401).json({ error: 'El código de autorización no es válido.' });
       return;
     }
     if (!isValidUsernameFormat(username)) {
@@ -587,22 +596,23 @@ async function startServer() {
       return;
     }
 
-    const newStudent: StoredStudentAccount = {
-      id: `std-${crypto.randomBytes(6).toString('hex')}`,
+    const assignedRole = roleResolution.role;
+    const newAccount: StoredStudentAccount = {
+      id: `${assignedRole === 'admin' ? 'adm' : 'std'}-${crypto.randomBytes(6).toString('hex')}`,
       username,
       displayName,
-      role: 'student',
+      role: assignedRole,
       passwordHash: hashSecret(password),
       createdAt: new Date().toISOString(),
     };
-    store.users.push(newStudent);
+    store.users.push(newAccount);
     await saveStore(store);
 
     const sessionUser: SessionUser = {
-      id: newStudent.id,
-      username: newStudent.username,
-      displayName: newStudent.displayName,
-      role: 'student',
+      id: newAccount.id,
+      username: newAccount.username,
+      displayName: newAccount.displayName,
+      role: assignedRole,
       authMethod: 'credentials',
     };
     const token = signToken(sessionUser);

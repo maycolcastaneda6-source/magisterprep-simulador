@@ -133,7 +133,7 @@ export function AccessGateView({
         <div className="mb-8 flex items-center justify-between gap-4">
           <BrandMark size="lg" />
           <span className="text-xs font-medium text-slate-700 text-right">
-            Acceso validado para estudiantes y docentes
+            Acceso validado para docentes
           </span>
         </div>
 
@@ -523,7 +523,7 @@ export function AccessGateView({
                         htmlFor="reg-access-code"
                         className="block text-xs font-semibold text-slate-700 mb-1.5"
                       >
-                        Código de autorización del grupo
+                        Código de autorización (Alumno o Docente)
                       </label>
                       <input
                         id="reg-access-code"
@@ -532,7 +532,7 @@ export function AccessGateView({
                         autoComplete="new-password"
                         value={regAccessCode}
                         onChange={(e) => setRegAccessCode(e.target.value)}
-                        placeholder="Código entregado por tu docente"
+                        placeholder="Ingresa el código de alumno o docente"
                         className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-600"
                       />
                     </div>

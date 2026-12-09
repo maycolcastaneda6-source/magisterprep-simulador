@@ -222,12 +222,14 @@ export default function App() {
   );
 
   const handleDeleteAttempt = async (attempt: ExamAttempt) => {
+    setAuthNotice(null);
     if (firebaseUser && attempt.origen === 'cloud') {
       try {
         await deleteCloudAttempt(firebaseUser.uid, attempt.id);
         setAttempts((prev) => prev.filter((a) => a.id !== attempt.id));
       } catch (err) {
         console.error('Error deleting attempt:', err);
+        setAuthNotice(err instanceof Error ? err.message : 'No se pudo eliminar el intento.');
       }
     } else if (studentToken) {
       try {
@@ -235,6 +237,7 @@ export default function App() {
         setAttempts((prev) => prev.filter((a) => a.id !== attempt.id));
       } catch (err) {
         console.error('Error deleting attempt:', err);
+        setAuthNotice(err instanceof Error ? err.message : 'No se pudo eliminar el intento.');
       }
     } else {
       const next = deleteLocalAttempt(attempt.id);

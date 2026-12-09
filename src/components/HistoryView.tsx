@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   ArrowRight,
@@ -28,7 +28,7 @@ interface HistoryViewProps {
   studentUser: StudentSessionUser | null;
   onInspectAttempt: (attempt: ExamAttempt) => void;
   onRetryCuadernillo: (cuadernillo: Cuadernillo) => void;
-  onDeleteAttempt: (attempt: ExamAttempt) => void;
+  onDeleteAttempt: (attempt: ExamAttempt) => Promise<void> | void;
   onGoCatalog: () => void;
 }
 
@@ -43,6 +43,17 @@ export function HistoryView({
   onDeleteAttempt,
   onGoCatalog,
 }: HistoryViewProps) {
+  const [deletingAttemptId, setDeletingAttemptId] = useState<string | null>(null);
+
+  const handleDeleteClick = async (attempt: ExamAttempt) => {
+    if (deletingAttemptId) return;
+    setDeletingAttemptId(attempt.id);
+    try {
+      await onDeleteAttempt(attempt);
+    } finally {
+      setDeletingAttemptId((cur) => (cur === attempt.id ? null : cur));
+    }
+  };
   const cuadernilloById = useMemo(() => {
     const map = new Map<string, Cuadernillo>();
     for (const c of cuadernillos) {
@@ -238,10 +249,11 @@ export function HistoryView({
 
                     <button
                       type="button"
-                      onClick={() => onDeleteAttempt(attempt)}
+                      onClick={() => void handleDeleteClick(attempt)}
+                      disabled={deletingAttemptId === attempt.id}
                       aria-label={`Eliminar intento de ${attempt.cuadernilloTitulo}`}
                       title="Eliminar intento"
-                      className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors shrink-0"
+                      className="p-1.5 rounded-lg text-white/85 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer disabled:opacity-50"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
