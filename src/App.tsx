@@ -257,7 +257,7 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-sm text-slate-500">
+      <div className="min-h-screen flex items-center justify-center p-6 text-sm text-slate-700 font-medium">
         Cargando plataforma...
       </div>
     );
@@ -301,7 +301,7 @@ export default function App() {
       : 'catalog';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <TopNav
         activeSection={activeNavSection}
         onNavigate={(section) => {
@@ -383,7 +383,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-12">
+      <footer className="border-t border-slate-200/80 bg-white/[0.94] backdrop-blur-[8px] mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>ProSkill Academy · Simuladores de evaluación docente para nombramiento y contrato</p>
           <p>Acceso validado · Modo Simulacro y Modo Práctica</p>

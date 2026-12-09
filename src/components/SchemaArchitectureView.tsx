@@ -131,7 +131,7 @@ export function SchemaArchitectureView({
 
       {/* Architecture Layers */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 shadow-xs">
           <p className="text-xs font-semibold text-blue-700 mb-2">01. Capa de Datos JSON</p>
           <h2 className="text-base font-bold text-slate-900 mb-2">
             Cuadernillos independientes
@@ -141,7 +141,7 @@ export function SchemaArchitectureView({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 shadow-xs">
           <p className="text-xs font-semibold text-blue-700 mb-2">02. Motor de Evaluación</p>
           <h2 className="text-base font-bold text-slate-900 mb-2">
             Estado único en cliente
@@ -151,7 +151,7 @@ export function SchemaArchitectureView({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 shadow-xs">
           <p className="text-xs font-semibold text-blue-700 mb-2">03. Persistencia Híbrida</p>
           <h2 className="text-base font-bold text-slate-900 mb-2">
             Firestore y respaldo local
@@ -164,7 +164,7 @@ export function SchemaArchitectureView({
 
       {/* Interactive Schema & Importer Split */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 flex flex-col">
+        <div className="lg:col-span-6 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 flex flex-col shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Esquema JSON estándar</h2>
@@ -195,7 +195,7 @@ export function SchemaArchitectureView({
           </pre>
         </div>
 
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 flex flex-col">
+        <div className="lg:col-span-6 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 flex flex-col shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Importar nuevo cuadernillo</h2>
@@ -246,7 +246,7 @@ export function SchemaArchitectureView({
 
       {/* Imported Custom Cuadernillos */}
       {customCuadernillos.length > 0 && (
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <section className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 space-y-4 shadow-xs">
           <h2 className="text-lg font-bold text-slate-900">
             Cuadernillos importados por ti ({customCuadernillos.length})
           </h2>

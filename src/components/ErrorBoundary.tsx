@@ -25,8 +25,8 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
+        <div className="min-h-screen flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-8 shadow-sm">
             <div className="flex items-center gap-3 text-red-700 mb-3">
               <AlertTriangle className="w-5 h-5 shrink-0" />
               <h2 className="text-lg font-semibold">Se produjo un inconveniente</h2>

@@ -125,9 +125,9 @@ export function ExamSimulator({ cuadernillo, mode, onFinish, onExit }: ExamSimul
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Fixed Top Exam Control Bar (compact for mobile <=15% height) */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-white/[0.94] backdrop-blur-[8px] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="min-w-0 flex items-center gap-3">
             <button
@@ -209,7 +209,7 @@ export function ExamSimulator({ cuadernillo, mode, onFinish, onExit }: ExamSimul
           {/* Left Stage: Question Card */}
           <div className="flex-1 w-full">
             {session.pausado ? (
-              <div className="bg-white border border-slate-200 rounded-2xl p-10 sm:p-14 text-center">
+              <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-10 sm:p-14 text-center shadow-xs">
                 <Pause className="w-10 h-10 text-slate-400 mx-auto mb-4" />
                 <h2 className="text-xl font-bold text-slate-900 mb-2">
                   Examen en pausa
@@ -227,7 +227,7 @@ export function ExamSimulator({ cuadernillo, mode, onFinish, onExit }: ExamSimul
                 </button>
               </div>
             ) : (
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+              <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
                 {/* Question Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -409,7 +409,7 @@ export function ExamSimulator({ cuadernillo, mode, onFinish, onExit }: ExamSimul
 
           {/* Right Panel: Question Navigator */}
           <aside
-            className={`lg:w-80 w-full shrink-0 bg-white border border-slate-200 rounded-2xl p-6 lg:sticky lg:top-24 ${
+            className={`lg:w-80 w-full shrink-0 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-6 lg:sticky lg:top-24 shadow-xs ${
               showMobileNavigator ? 'block' : 'hidden lg:block'
             }`}
           >

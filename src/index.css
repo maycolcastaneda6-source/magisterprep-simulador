@@ -11,6 +11,14 @@
   body {
     font-family: var(--font-sans);
     background-color: #F8FAFC;
+    background-image:
+      linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
+      url('/assets/aistudio/Sunlit_study_lounge_architectura__ed10cc85_2K_ff198710.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
     color: #0F172A;
   }
 

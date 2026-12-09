@@ -56,7 +56,7 @@ export function ExamResultsView({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       {/* Top Score Header Card */}
-      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span>{attempt.anio}</span>
@@ -119,7 +119,7 @@ export function ExamResultsView({
 
       {/* 4-Column Quantitative Summary */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 mb-1">
             <CheckCircle2 className="w-4 h-4" />
             <span>Correctas</span>
@@ -130,7 +130,7 @@ export function ExamResultsView({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-medium text-red-700 mb-1">
             <XCircle className="w-4 h-4" />
             <span>Incorrectas</span>
@@ -141,7 +141,7 @@ export function ExamResultsView({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-600 mb-1">
             <MinusCircle className="w-4 h-4" />
             <span>Omitidas</span>
@@ -152,7 +152,7 @@ export function ExamResultsView({
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-medium text-blue-700 mb-1">
             <Clock className="w-4 h-4" />
             <span>Tiempo utilizado</span>
@@ -165,7 +165,7 @@ export function ExamResultsView({
 
       {/* Breakdown by Area */}
       {areaBreakdown.length > 0 && (
-        <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+        <section className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xs">
           <div>
             <h2 className="text-lg font-bold text-slate-900">Desempeño por área temática</h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -202,17 +202,17 @@ export function ExamResultsView({
       {/* Detailed Question-by-Question Review */}
       {cuadernillo ? (
         <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-300/70 pb-4">
             <div>
               <h2 className="text-xl font-bold text-slate-900">
                 Revisión pregunta por pregunta
               </h2>
-              <p className="text-sm text-slate-600 mt-0.5">
+              <p className="text-sm text-slate-700 mt-0.5">
                 Compara tu respuesta con la alternativa correcta y estudia la retroalimentación pedagógica.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-white/80 backdrop-blur-[8px] border border-slate-200/70 rounded-lg w-fit">
               {(
                 [
                   { id: 'todas', label: `Todas (${cuadernillo.preguntas.length})` },
@@ -239,7 +239,7 @@ export function ExamResultsView({
           </div>
 
           {filteredQuestions.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-600">
+            <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-10 text-center text-sm text-slate-600">
               No hay preguntas en esta categoría para este intento.
             </div>
           ) : (
@@ -253,7 +253,7 @@ export function ExamResultsView({
                 return (
                   <article
                     key={q.id}
-                    className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-5"
+                    className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-5 shadow-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -342,7 +342,7 @@ export function ExamResultsView({
           )}
         </section>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl p-8 text-sm text-slate-600">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-8 text-sm text-slate-600">
           El cuadernillo original asociado a este intento ya no está cargado en el catálogo actual, por lo que no se puede mostrar el desglose de enunciados.
         </div>
       )}

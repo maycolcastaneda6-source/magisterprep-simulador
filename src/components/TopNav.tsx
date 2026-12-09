@@ -64,7 +64,7 @@ export function TopNav({
     : firebaseUser?.email || (isAdmin ? 'Docente administrador' : 'Estudiante');
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <header className="bg-white/[0.94] backdrop-blur-[8px] border-b border-slate-200/80 sticky top-0 z-30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand Title */}
         <button

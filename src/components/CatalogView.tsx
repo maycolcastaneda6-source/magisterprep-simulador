@@ -191,7 +191,7 @@ export function CatalogView({
       </section>
 
       {/* 4-Column Summary Strip (Full Width Below Hero Split) */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 bg-white border border-slate-200 rounded-xl p-6">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 shadow-xs">
         <div>
           <p className="text-xs text-slate-500 mb-1">Cuadernillos activos</p>
           <p className="text-2xl font-bold text-slate-900 tabular-nums">{cuadernillos.length}</p>
@@ -214,12 +214,12 @@ export function CatalogView({
 
       {/* Catalog Filter & Grid Section */}
       <section id="catalogo-cuadernillos" className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-300/70 pb-5">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">
               Catálogo de cuadernillos
             </h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-700 mt-1">
               Filtra por año de convocatoria, bloque o especialidad para iniciar tu evaluación.
             </p>
           </div>
@@ -233,14 +233,14 @@ export function CatalogView({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por año, tema o nivel..."
               aria-label="Buscar cuadernillos"
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
             />
           </div>
         </div>
 
         {/* Interactive Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-white/80 backdrop-blur-[8px] border border-slate-200/70 rounded-lg w-fit">
             <button
               type="button"
               onClick={() => setSelectedBlock('todos')}
@@ -268,7 +268,7 @@ export function CatalogView({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-white/80 backdrop-blur-[8px] border border-slate-200/70 rounded-lg w-fit">
             <button
               type="button"
               onClick={() => setSelectedYear('todos')}
@@ -299,7 +299,7 @@ export function CatalogView({
 
         {/* Cards Grid */}
         {filteredCuadernillos.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
+          <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-12 text-center shadow-xs">
             <p className="text-base font-semibold text-slate-900 mb-1">
               No hay cuadernillos que coincidan con tu filtro
             </p>
@@ -325,7 +325,7 @@ export function CatalogView({
               return (
                 <article
                   key={item.id}
-                  className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between transition-colors hover:border-slate-300"
+                  className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 flex flex-col justify-between transition-colors hover:border-slate-300 shadow-xs"
                 >
                   <div>
                     {/* Quiet Unboxed Text Metadata */}

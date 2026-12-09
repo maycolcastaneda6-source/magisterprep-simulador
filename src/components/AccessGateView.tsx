@@ -127,19 +127,19 @@ export function AccessGateView({
   const displayError = errorMsg || externalError;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl w-full mx-auto">
         {/* Top Wordmark */}
         <div className="mb-8 flex items-center justify-between gap-4">
           <BrandMark size="lg" />
-          <span className="text-xs text-slate-500 text-right">
+          <span className="text-xs font-medium text-slate-700 text-right">
             Acceso validado para estudiantes y docentes
           </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Editorial Visual Column */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+          <div className="lg:col-span-5 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div className="aspect-video lg:aspect-auto lg:h-60 bg-slate-100 relative overflow-hidden">
               {!heroImageError ? (
                 <img
@@ -176,7 +176,7 @@ export function AccessGateView({
           </div>
 
           {/* Right Auth Form Column */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-2xl p-6 sm:p-9 flex flex-col justify-between shadow-sm">
             {statusLoading ? (
               <div className="py-16 text-center text-sm text-slate-500">
                 Verificando configuración de acceso...

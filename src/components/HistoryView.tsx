@@ -37,24 +37,24 @@ export function HistoryView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-300/70 pb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Mi historial de simulacros
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-700 mt-1">
             Revisa tus intentos anteriores, analiza tus aciertos por área y repite evaluaciones para mejorar tu puntaje.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {firebaseUser ? (
-            <div className="inline-flex items-center gap-2 text-xs text-slate-600 bg-white border border-slate-200 px-3.5 py-2 rounded-lg">
+            <div className="inline-flex items-center gap-2 text-xs text-slate-700 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 px-3.5 py-2 rounded-lg">
               <Cloud className="w-4 h-4 text-blue-700 shrink-0" />
               <span>Sincronizado en la nube ({firebaseUser.email})</span>
             </div>
           ) : studentUser ? (
-            <div className="inline-flex items-center gap-2 text-xs text-slate-600 bg-white border border-slate-200 px-3.5 py-2 rounded-lg">
+            <div className="inline-flex items-center gap-2 text-xs text-slate-700 bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 px-3.5 py-2 rounded-lg">
               <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
               <span>Sesión validada: {studentUser.displayName}</span>
             </div>
@@ -64,26 +64,26 @@ export function HistoryView({
 
       {/* Summary Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <p className="text-xs text-slate-500 mb-1">Evaluaciones completadas</p>
           <p className="text-2xl font-bold text-slate-900 tabular-nums">{attempts.length}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <p className="text-xs text-slate-500 mb-1">Efectividad promedio</p>
           <p className="text-2xl font-bold text-slate-900 tabular-nums">{avgAccuracy}%</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-5 shadow-xs">
           <p className="text-xs text-slate-500 mb-1">Mejor puntaje obtenido</p>
           <p className="text-2xl font-bold text-slate-900 tabular-nums">{bestScore} pts</p>
         </div>
       </div>
 
       {loading ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center text-sm text-slate-500">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-12 text-center text-sm text-slate-500">
           Cargando historial de evaluaciones...
         </div>
       ) : attempts.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-12 text-center shadow-xs">
           <h2 className="text-lg font-semibold text-slate-900 mb-2">
             Aún no has completado ningún simulacro
           </h2>
@@ -99,11 +99,11 @@ export function HistoryView({
           </button>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                <tr className="border-b border-slate-200 bg-slate-50/90 text-xs font-semibold text-slate-600">
                   <th className="py-3.5 px-5">Cuadernillo</th>
                   <th className="py-3.5 px-4">Modalidad</th>
                   <th className="py-3.5 px-4">Puntaje</th>

@@ -115,18 +115,18 @@ export function TeacherSettingsView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-300/70 pb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Ajustes y configuración docente
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-sm text-slate-700 mt-1 max-w-2xl leading-relaxed">
             Administra la persistencia en disco efímero, el keep-alive con cron-job.org y la estructura JSON de cuadernillos.
           </p>
         </div>
 
         {/* Settings Sub-tabs */}
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-white/80 backdrop-blur-[8px] border border-slate-200/70 rounded-lg w-fit">
           <button
             type="button"
             onClick={() => {
@@ -176,13 +176,13 @@ export function TeacherSettingsView({
           )}
 
           {loading ? (
-            <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">
+            <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-10 text-center text-sm text-slate-500">
               Cargando estado de infraestructura y monitores...
             </div>
           ) : (
             <>
               {/* Ephemeral Disk / Upstash Status */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-2.5">
+              <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 space-y-2.5 shadow-xs">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-base font-semibold text-slate-900">
                     <Database className="w-4 h-4 text-blue-700" />
@@ -215,7 +215,7 @@ export function TeacherSettingsView({
               </div>
 
               {/* Health URL for cron-job.org */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
+              <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 space-y-3 shadow-xs">
                 <div className="flex items-center gap-2 text-base font-semibold text-slate-900">
                   <Clock className="w-4 h-4 text-blue-700" />
                   <span>Endpoint de monitoreo para cron-job.org</span>
@@ -246,7 +246,7 @@ export function TeacherSettingsView({
               </div>
 
               {/* Automatic API Registration via CRONJOB_API_KEY */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+              <div className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 space-y-4 shadow-xs">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-base font-semibold text-slate-900">
                     <Cloud className="w-4 h-4 text-blue-700" />
