@@ -1,5 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, Clock, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Cpu,
+  GraduationCap,
+  Lightbulb,
+  ListChecks,
+  Search,
+} from 'lucide-react';
 import type { Cuadernillo, ExamAttempt } from '../types/exam';
 
 interface CatalogViewProps {
@@ -21,6 +33,43 @@ const HERO_SLIDES = [
     imgClassName: 'absolute inset-0 w-full h-full object-cover object-[50%_38%]',
   },
 ] as const;
+
+function getBlockTheme(bloque: string) {
+  const normalized = bloque.toLowerCase();
+  if (normalized.includes('común')) {
+    return {
+      gradient: 'from-[#1E3A8A] to-[#3B82F6]',
+      badgeClass: 'bg-blue-50 text-blue-800 border border-blue-200/80',
+      Icon: Compass,
+    };
+  }
+  if (normalized.includes('primaria')) {
+    return {
+      gradient: 'from-[#065F46] to-[#10B981]',
+      badgeClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200/80',
+      Icon: GraduationCap,
+    };
+  }
+  if (normalized.includes('innovación')) {
+    return {
+      gradient: 'from-[#92400E] to-[#F59E0B]',
+      badgeClass: 'bg-amber-50 text-amber-900 border border-amber-200/80',
+      Icon: Lightbulb,
+    };
+  }
+  if (normalized.includes('ept') || normalized.includes('trabajo')) {
+    return {
+      gradient: 'from-[#9A3412] to-[#F59E0B]',
+      badgeClass: 'bg-orange-50 text-orange-900 border border-orange-200/80',
+      Icon: Cpu,
+    };
+  }
+  return {
+    gradient: 'from-slate-800 to-slate-600',
+    badgeClass: 'bg-slate-100 text-slate-800 border border-slate-200',
+    Icon: BookOpen,
+  };
+}
 
 export function CatalogView({
   cuadernillos,
@@ -322,53 +371,90 @@ export function CatalogView({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCuadernillos.map((item) => {
               const lastAttempt = latestAttemptByExam.get(item.id);
+              const theme = getBlockTheme(item.bloque);
+              const BlockIcon = theme.Icon;
+
               return (
                 <article
                   key={item.id}
-                  className="bg-white/[0.94] backdrop-blur-[8px] border border-slate-200/80 rounded-xl p-6 flex flex-col justify-between transition-colors hover:border-slate-300 shadow-xs"
+                  className="bg-white/[0.94] backdrop-blur-[8px] border border-[#E2E8F0] rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:-translate-y-1 hover:shadow-md hover:border-slate-300 transition-all duration-200"
                 >
-                  <div>
-                    {/* Quiet Unboxed Text Metadata */}
-                    <div className="flex items-center gap-2 text-xs text-slate-500 mb-2.5 tabular-nums">
-                      <span className="font-medium text-blue-700">{item.anio}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="truncate">{item.bloque}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="truncate">{item.proceso}</span>
+                  {/* Color-coded Specialty Gradient Header */}
+                  <div
+                    className={`bg-gradient-to-r ${theme.gradient} px-5 py-3.5 flex items-center justify-between gap-3 text-white`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                        <BlockIcon className="w-4 h-4 text-white" />
+                      </span>
+                      <span className="text-xs font-semibold tracking-wide truncate">
+                        {item.bloque}
+                      </span>
                     </div>
-
-                    <h3 className="text-lg font-bold text-slate-900 leading-snug mb-2">
-                      {item.titulo}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                      {item.descripcion}
-                    </p>
+                    <span className="text-[11px] font-medium text-white/85 whitespace-nowrap shrink-0">
+                      {item.nivel}
+                    </span>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 space-y-4">
-                    <div className="flex items-center justify-between text-xs text-slate-500 tabular-nums">
-                      <span>
-                        {item.preguntas.length} preguntas · {item.duracionMinutos} min
-                      </span>
-                      <span className="font-medium text-slate-700">
-                        {item.puntajeTotal} pts
-                      </span>
+                  {/* Card Body */}
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                    <div>
+                      {/* Year & Process Rounded Badges */}
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${theme.badgeClass}`}
+                        >
+                          {item.anio}
+                        </span>
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200/80">
+                          {item.proceso}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg font-bold text-slate-900 leading-snug mb-2 line-clamp-2 min-h-[3.1rem]">
+                        {item.titulo}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 min-h-[3.9rem]">
+                        {item.descripcion}
+                      </p>
                     </div>
 
-                    {lastAttempt && (
-                      <p className="text-xs text-emerald-700 font-medium tabular-nums">
-                        Último intento: {lastAttempt.puntajeObtenido}/{lastAttempt.puntajeTotal} pts ({lastAttempt.porcentajeAcierto}%)
-                      </p>
-                    )}
+                    <div className="space-y-3.5 pt-2">
+                      {/* Structured Metadata Bar with Icons */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 text-xs text-slate-700 tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <ListChecks className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                          <span>{item.preguntas.length} preguntas</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                          <span>{item.duracionMinutos} min</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900 whitespace-nowrap">
+                          <Award className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                          <span>{item.puntajeTotal} pts</span>
+                        </span>
+                      </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectCuadernillo(item)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-slate-900 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
-                    >
-                      <span>Iniciar Examen</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                      {/* Subtle Completed Indicator */}
+                      {lastAttempt && (
+                        <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-medium tabular-nums">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          <span>
+                            Completado · Último: {lastAttempt.puntajeObtenido}/{lastAttempt.puntajeTotal} pts ({lastAttempt.porcentajeAcierto}%)
+                          </span>
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onSelectCuadernillo(item)}
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shadow-xs"
+                      >
+                        <span>Iniciar Examen</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </article>
               );
